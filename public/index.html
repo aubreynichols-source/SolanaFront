@@ -1,0 +1,503 @@
+<!doctype html>
+<html lang="en">
+<head>
+
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Moneyfront</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=Chakra+Petch:wght@500;600;700&family=Space+Mono:wght@400;700&family=DM+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Rajdhani:wght@700&display=swap">
+<style>
+:root{--bg:#0b1724;--fg:#eef1e8;--mut:#93a7bb;--card:#11243a;--bd:#23405e;--gold:#b9f55c;--glow:rgba(185,245,92,.12);--ink:#07110d;box-sizing:border-box;padding-top:env(safe-area-inset-top,0)}
+*{box-sizing:border-box;margin:0}
+html{scroll-padding-top:env(safe-area-inset-top,0);scroll-behavior:smooth}
+body{background:var(--bg);color:var(--fg);font:16px/1.6 'DM Sans',system-ui,sans-serif;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:0}
+
+/* NAV */
+.nav{position:fixed;top:0;left:0;right:0;z-index:10;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:14px;padding:16px 28px;background:rgba(11,23,36,.75);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--bd)}
+.nav .brand{display:flex;align-items:center;gap:14px;min-width:0}.nav .acts{justify-self:end;display:flex;align-items:center;gap:8px}
+.nav .brand::before{content:'M';width:36px;height:36px;background:var(--gold);color:var(--ink);display:grid;place-items:center;font:900 26px/1 'Barlow Condensed',sans-serif;transform:skewX(-8deg);flex-shrink:0}
+.nav b{font:700 20px 'Barlow Condensed',sans-serif;letter-spacing:.06em}
+.nav .tag{border:1px solid var(--bd);padding:2px 8px;font-size:10px;letter-spacing:.1em;color:var(--mut)}
+.nav nav{justify-self:center;display:flex;align-items:center;line-height:1}
+.nav nav a{display:inline-flex;align-items:center;height:32px}
+.nav b{line-height:1}
+.nav a:hover{color:var(--gold)}
+.pill{background:var(--gold);color:var(--ink);padding:7px 16px;border-radius:20px;font-weight:700;font-size:13px}
+
+/* HERO */
+.hero{position:relative;min-height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;padding:120px 24px 80px;overflow:hidden}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%;opacity:.8}
+.hero::after{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 48% 52% at 50% 50%,rgba(11,23,36,.88) 0%,rgba(11,23,36,.7) 45%,rgba(11,23,36,.25) 85%,rgba(11,23,36,.15) 100%),linear-gradient(180deg,transparent 72%,var(--bg) 100%)}
+.hero-in{position:relative;z-index:1;max-width:860px}
+.eyebrow{color:var(--gold);font:600 13px/1 'DM Sans',sans-serif;letter-spacing:.18em;text-transform:uppercase;margin-bottom:20px}
+h1{font:900 clamp(56px,10vw,120px)/.88 'Barlow Condensed',sans-serif;text-transform:uppercase;letter-spacing:-.02em}
+h1 em{font-style:normal;color:inherit}
+.lead{color:var(--mut);font-size:18px;max-width:52ch;margin:22px auto 32px}
+.hero-btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.btn-play{display:inline-flex;align-items:center;gap:10px;background:var(--gold);color:var(--ink);padding:16px 36px;border-radius:6px;font:700 17px 'DM Sans',sans-serif;box-shadow:0 4px 0 #6f9a2c;transition:transform .08s,box-shadow .08s}
+.btn-play:hover{filter:brightness(1.06)}
+.btn-play:active{transform:translateY(3px);box-shadow:0 1px 0 #6f9a2c}
+.btn-play svg{width:20px;height:20px}
+.btn-sec{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--bd);padding:16px 28px;border-radius:4px;font:500 15px 'DM Sans',sans-serif;color:var(--mut);transition:border-color .15s,color .15s}
+.btn-sec:hover{border-color:var(--gold);color:var(--fg)}
+.live{display:inline-flex;align-items:center;gap:10px;margin-top:34px;padding:9px 16px;border-radius:6px;background:rgba(11,23,36,.7);border:1px solid var(--bd);font-size:15px;color:var(--fg)}
+.live a{color:var(--gold);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.live .dot{width:9px;height:9px;border-radius:50%;background:#4ade80;box-shadow:0 0 0 0 rgba(74,222,128,.6);animation:livePulse 2s infinite}
+@keyframes livePulse{70%{box-shadow:0 0 0 8px rgba(74,222,128,0)}100%{box-shadow:0 0 0 0 rgba(74,222,128,0)}}
+@media(prefers-reduced-motion:reduce){.live .dot{animation:none}}
+
+/* ===== Below the hero: field manual ===== */
+:root{--you:#f58231;--panel:#0f2134;--line:#23405e;--paper:#f1ecdd}
+.band{padding:104px max(5vw,20px);position:relative}
+.band>.in{max-width:1180px;margin:0 auto}
+.band.alt{background:#0e1d2e}
+.band+.band{border-top:1px solid var(--bd)}
+.kick{display:block;color:var(--mut);font:500 16px/1.2 'DM Sans',sans-serif}
+.band h2{font:900 clamp(46px,7vw,92px)/.9 'Barlow Condensed',sans-serif;text-transform:uppercase;letter-spacing:-.01em;margin:16px 0 0}
+.band h2 em{font-style:normal;color:inherit}
+.sub{color:#b3c2b7;font-size:clamp(18px,1.6vw,21px);line-height:1.5;max-width:56ch;margin-top:18px}
+.headrow{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:40px;align-items:end;margin-bottom:54px}
+.headrow .sub{margin:0;justify-self:end}
+
+/* how a match works: four frames of one battle */
+.frames{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px}
+.frame{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:grid;grid-template-rows:auto 1fr}
+.frame canvas{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#173f6b;image-rendering:pixelated}
+.frame .cap{padding:22px 26px 26px;display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:20px;align-items:start}
+.frame .n{font:900 84px/.8 'Barlow Condensed',sans-serif;color:transparent;-webkit-text-stroke:2px var(--gold);grid-row:span 2}
+.frame h3{font:800 32px/1 'Barlow Condensed',sans-serif;text-transform:uppercase;letter-spacing:.01em}
+.frame p{color:#b3c2b7;font-size:17px;line-height:1.55;margin-top:8px}
+.frame .when{position:absolute;top:14px;left:14px;background:rgba(7,17,13,.86);border:1px solid rgba(255,255,255,.16);color:#fff;font:700 13px/1 'DM Sans',sans-serif;letter-spacing:.08em;padding:8px 11px;border-radius:7px}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:30px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--panel)}
+.fact{padding:26px;border-right:1px solid var(--line);min-width:0}.fact:last-child{border-right:0}
+.fact b{display:block;font:900 64px/.9 'Barlow Condensed',sans-serif;color:var(--gold)}
+.fact span{display:block;color:#b3c2b7;font-size:16px;line-height:1.45;margin-top:10px}
+
+/* terrain */
+.lands{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.land{background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;min-width:0}
+.land svg.scene{display:block;width:100%;height:auto}
+.land .b{padding:22px 22px 24px;display:flex;flex-direction:column;gap:14px;flex:1}
+.land h3{font:800 34px/1 'Barlow Condensed',sans-serif;text-transform:uppercase}
+.land .say{color:#b3c2b7;font-size:17px;line-height:1.5;flex:1}
+.meter{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;align-items:center;font-size:14px;color:#9fb0a4}
+.meter b{color:#fff;font:700 16px 'DM Sans',sans-serif;font-variant-numeric:tabular-nums}
+.meter i{grid-column:1/-1;height:8px;border-radius:5px;background:#1a2921;overflow:hidden;display:block}
+.meter i::after{content:'';display:block;height:100%;width:var(--v);background:var(--c,var(--gold));border-radius:5px}
+.march{animation:march var(--d,6s) linear infinite}
+@keyframes march{from{transform:translateX(-40px)}to{transform:translateX(360px)}}
+.bob{animation:bob 3s ease-in-out infinite}@keyframes bob{50%{transform:translateY(-3px)}}
+.wave{stroke-dasharray:14 12;animation:wave 2.4s linear infinite}@keyframes wave{to{stroke-dashoffset:-26}}
+.snowf{animation:snowf 4s linear infinite}@keyframes snowf{from{transform:translateY(-20px)}to{transform:translateY(180px)}}
+
+/* economy */
+.eco{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:26px;align-items:stretch}
+.loop{background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.loop svg{display:block;width:100%;height:auto}
+.loop figcaption{flex:1;padding:16px 22px;border-top:1px solid var(--line);color:#b3c2b7;font-size:16px;line-height:1.5}
+.ledger{background:var(--paper);color:#1b241e;border-radius:14px;padding:28px 28px 22px;display:flex;flex-direction:column}
+.ledger h3{font:900 30px/1 'Barlow Condensed',sans-serif;text-transform:uppercase;letter-spacing:.02em;padding-bottom:14px;border-bottom:2px solid #1b241e}
+.ledger dl{margin:0;display:grid;grid-template-columns:minmax(0,1fr) auto;flex:1}
+.ledger dt,.ledger dd{padding:15px 0;border-bottom:1px dashed rgba(27,36,30,.35);margin:0}
+.ledger dt{font-size:17px;line-height:1.35}.ledger dt small{display:block;font-size:14px;color:#55635a;margin-top:2px}
+.ledger dd{font:800 26px/1.1 'Barlow Condensed',sans-serif;text-align:right;padding-left:14px;white-space:nowrap;align-self:center;border-bottom:0}
+.ledger dd,.ledger dt{border-bottom:1px dashed rgba(27,36,30,.35)}
+.ledger .fine{font-size:14px;color:#55635a;margin-top:14px;line-height:1.45}
+.shelf{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:12px;margin-top:26px}
+.buy{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 10px 14px;text-align:center;min-width:0}
+.buy svg{width:38px;height:38px;display:block;margin:0 auto 10px}
+.buy b{display:block;font:800 19px/1.1 'Barlow Condensed',sans-serif;text-transform:uppercase;letter-spacing:.03em}
+.buy span{display:block;color:var(--gold);font:700 15px 'DM Sans',sans-serif;margin-top:4px;font-variant-numeric:tabular-nums}
+.train{animation:train 5s linear infinite}@keyframes train{0%{transform:translate(118px,92px) rotate(0)}86%{transform:translate(310px,92px) rotate(0)}88%{transform:translate(310px,93px) rotate(90deg)}100%{transform:translate(310px,120px) rotate(90deg)}}
+.train2{animation:train2 6s linear infinite}@keyframes train2{0%{transform:translate(118px,92px) rotate(90deg)}65%{transform:translate(118px,236px) rotate(90deg)}67%{transform:translate(119px,236px) rotate(0)}100%{transform:translate(190px,236px) rotate(0)}}
+.ship{animation:ship 9s linear infinite}@keyframes ship{from{transform:translate(374px,204px)}to{transform:translate(552px,91px)}}
+.coin{animation:coin 2.6s ease-out infinite}@keyframes coin{0%{opacity:0;transform:translateY(6px)}20%{opacity:1}100%{opacity:0;transform:translateY(-26px)}}
+
+/* create */
+.maker{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:44px;align-items:center}
+.maker svg{display:block;width:100%;height:auto;border-radius:14px;border:1px solid var(--line);background:#0f2a44}
+.steps{list-style:none;padding:0;margin:0;counter-reset:s;display:grid;gap:26px}
+.steps li{counter-increment:s;display:grid;grid-template-columns:64px minmax(0,1fr);gap:18px;align-items:start}
+.steps li::before{content:counter(s);font:900 64px/.8 'Barlow Condensed',sans-serif;color:var(--gold)}
+.steps h3{font:800 30px/1 'Barlow Condensed',sans-serif;text-transform:uppercase}
+.steps p{color:#b3c2b7;font-size:17px;line-height:1.55;margin-top:6px}
+.btn-line{display:inline-flex;align-items:center;gap:10px;border:1px solid rgba(255,255,255,.35);color:#fff;padding:14px 26px;border-radius:8px;font-weight:700;font-size:16px;margin-top:30px;transition:border-color .15s,color .15s}
+.btn-line:hover{border-color:var(--gold);color:var(--gold)}
+
+/* hideout strip */
+.hide{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:30px;align-items:center;background:#11243a;border:1px solid var(--line);border-radius:16px;padding:34px 38px}
+.hide h3{font:900 clamp(34px,4vw,52px)/.95 'Barlow Condensed',sans-serif;text-transform:uppercase}
+.hide p{color:#b3c2b7;font-size:18px;line-height:1.5;margin-top:10px;max-width:60ch}
+.hide .vault{font:900 clamp(54px,7vw,96px)/.85 'Barlow Condensed',sans-serif;color:var(--gold);text-align:right;font-variant-numeric:tabular-nums}
+.hide .vault small{display:block;font:600 14px 'DM Sans',sans-serif;color:#9fb0a4;letter-spacing:.1em;text-transform:uppercase;margin-top:8px}
+
+/* CTA BOTTOM */
+.cta-sec{text-align:center;padding:120px 24px;position:relative;overflow:hidden;border-top:1px solid var(--bd)}
+.cta-sec h2{font:900 clamp(48px,8vw,104px)/.9 'Barlow Condensed',sans-serif;text-transform:uppercase;margin-bottom:18px}
+.cta-sec p{color:#b3c2b7;margin-bottom:30px;font-size:19px}
+.cta-sec .glow{position:absolute;width:520px;height:520px;background:radial-gradient(circle,rgba(185,245,92,.09),transparent 70%);top:50%;left:50%;transform:translate(-50%,-50%);pointer-events:none}
+.cta-sec .hero-btns{position:relative}
+.future{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:28px 32px;max-width:820px;margin:0 auto}
+.future summary{cursor:pointer;font:700 22px 'Barlow Condensed',sans-serif;color:var(--gold)}
+.future p{color:#b3c2b7;font-size:16px;margin-top:12px;line-height:1.6}
+footer{padding:30px 24px;text-align:center;color:var(--mut);font-size:14px;border-top:1px solid var(--bd);display:flex;gap:8px 22px;justify-content:center;flex-wrap:wrap}
+footer a{color:#b3c2b7}footer a:hover{color:var(--gold)}
+
+/* nav words: bigger, and a temporary font picker */
+.pill{white-space:nowrap}
+@media(max-width:1440px) and (min-width:761px){.nav{gap:10px;padding-left:20px;padding-right:20px}.nav nav{font-size:16.5px;gap:18px;letter-spacing:.04em}}
+@media(max-width:1060px) and (min-width:761px){.nav .acts .pill:not(:last-child){display:none}}
+@media(max-width:1300px) and (min-width:761px){.nav .brand b{display:none}}
+@media(max-width:1500px){.nav .tag{display:none}}
+.nav nav{gap:clamp(16px,2.2vw,30px);white-space:nowrap;font-size:19px;font-weight:700;font-family:'Rajdhani','Barlow Condensed',system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase}
+.nav nav a{height:36px;border-bottom:2px solid transparent}.nav nav a:hover{border-bottom-color:var(--gold)}
+@media(max-width:1000px){.lands{grid-template-columns:repeat(2,minmax(0,1fr))}.shelf{grid-template-columns:repeat(4,minmax(0,1fr))}.eco,.maker,.headrow{grid-template-columns:minmax(0,1fr)}.headrow .sub{justify-self:start}.facts{grid-template-columns:repeat(2,minmax(0,1fr))}.fact:nth-child(2){border-right:0}.fact:nth-child(-n+2){border-bottom:1px solid var(--line)}}
+@media(max-width:760px){.band{padding:72px 16px}.frames{grid-template-columns:minmax(0,1fr)}.frame .n{font-size:64px}.hide{grid-template-columns:minmax(0,1fr);padding:26px 22px}.hide .vault{text-align:left}
+ .nav{padding:10px 16px;grid-template-columns:1fr auto;row-gap:6px}.nav .tag{display:none}.nav nav{grid-column:1/-1;grid-row:2;justify-self:stretch;overflow-x:auto;gap:22px;font-size:17px;scrollbar-width:none;white-space:nowrap}.nav nav::-webkit-scrollbar{display:none}
+ .hero{min-height:90vh;padding:130px 20px 60px}h1{font-size:clamp(44px,12vw,70px)}}
+@media(max-width:520px){.lands{grid-template-columns:minmax(0,1fr)}.shelf{grid-template-columns:repeat(2,minmax(0,1fr))}.facts{grid-template-columns:minmax(0,1fr)}.fact{border-right:0;border-bottom:1px solid var(--line)}.fact:last-child{border-bottom:0}.frame .cap{grid-template-columns:minmax(0,1fr)}.frame .n{display:none}.steps li{grid-template-columns:44px minmax(0,1fr)}.steps li::before{font-size:48px}.ledger dd{font-size:22px}}
+@media(max-width:420px){.nav .brand b{display:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn-play:hover{transform:none}.march,.bob,.wave,.snowf,.train,.train2,.ship,.coin{animation:none}.train{transform:translate(214px,92px)}.train2{transform:translate(118px,164px) rotate(90deg)}.ship{transform:translate(460px,140px)}.march{transform:translateX(150px)}}
+
+/* ---- Terminal header (chosen 15 Dec 2026): labels in lime brackets, Chakra Petch + Space Mono ---- */
+body[data-hs] h1,body[data-hs] .band h2,body[data-hs] .frame h3,body[data-hs] .frame .n,body[data-hs] .fact b,body[data-hs] .land h3,body[data-hs] .ledger h3,body[data-hs] .ledger dd,body[data-hs] .buy b,body[data-hs] .steps li::before,body[data-hs] .steps h3,body[data-hs] .hide h3,body[data-hs] .hide .vault,body[data-hs] .cta-sec h2,body[data-hs] .future summary,body[data-hs] .nav b,body[data-hs] .nav .brand::before,body[data-hs] .nav nav,body[data-hs] .btn-play,body[data-hs] .btn-sec,body[data-hs] .btn-line,body[data-hs] .pill{font-family:var(--hd)}
+body[data-hs] .nav .tag,body[data-hs] .kick{font-family:var(--hm)}
+body[data-hs] .nav nav{gap:6px;font-size:16px;font-weight:700}
+body[data-hs] .nav nav a{height:36px;padding:0 14px;border-bottom:0}
+body[data-hs] .pill{font-size:15px;letter-spacing:.06em;text-transform:uppercase;display:inline-flex;align-items:center;height:36px}
+body[data-hs] .btn-play,body[data-hs] .btn-sec{text-transform:uppercase;letter-spacing:.06em;font-size:19px}
+/* 4 Terminal: no fill, labels in lime brackets */
+body[data-hs="4"]{--hd:'Chakra Petch',sans-serif;--hm:'Space Mono',monospace}
+body[data-hs="4"] .nav nav{font-family:var(--hm);font-size:13.5px;letter-spacing:.06em;gap:2px}
+body[data-hs="4"] .nav nav a{padding:0 6px}body[data-hs="4"] .nav nav a::before{content:'[ ';color:var(--gold);white-space:pre}body[data-hs="4"] .nav nav a::after{content:' ]';color:var(--gold);white-space:pre}
+body[data-hs="4"] .nav nav a:hover{color:#fff;text-decoration:underline;text-underline-offset:6px}
+body[data-hs="4"] .pill{border-radius:0;background:none;color:var(--gold);box-shadow:inset 0 0 0 1px var(--gold);font-family:var(--hm);font-size:13px}
+body[data-hs="4"] .nav .brand::before{transform:none;background:none;color:var(--gold);outline:2px solid var(--gold);outline-offset:-2px}
+body[data-hs="4"] .btn-play,body[data-hs="4"] .btn-sec{border-radius:0;box-shadow:none;font-weight:700}body[data-hs="4"] .btn-sec{border:1px solid var(--gold);color:var(--gold)}
+@media(max-width:1300px) and (min-width:761px){body[data-hs] .nav nav{gap:4px;font-size:14px}body[data-hs] .nav nav a{padding:0 10px}body[data-hs="4"] .nav nav{font-size:12px}}
+</style>
+<script src="/ops.js" defer></script></head>
+<body data-hs="4">
+
+<div class="nav">
+<div class="brand"><b>MONEYFRONT</b><span class="tag">PROTOTYPE</span></div>
+<nav aria-label="Sections">
+<a href="#how">How it works</a>
+<a href="#terrain">Terrain</a>
+<a href="#economy">Economy</a>
+<a href="#create">Create maps</a>
+<a href="/hideout">Hideout</a>
+<a href="/armory">Armory</a>
+<a href="/lobby">Lobby</a>
+</nav>
+<div class="acts"><a href="/deposit" class="pill">Deposit</a><a href="/login" class="pill">Sign in</a></div>
+</div>
+
+<section class="hero">
+<canvas id="bg"></canvas>
+<div class="hero-in">
+<h1>Conquer the map.<br>Take <em>everything.</em></h1>
+<p class="lead">Claim land, grow your army and outlast every rival. AI nations never attack you: conquer them for the gold that pays for cities, ports and missiles. In multiplayer, take out other players and win the match. Build your own maps and earn from every match played on them.</p>
+<div class="hero-btns">
+<a class="btn-play" href="/game"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg> Play solo</a>
+<a class="btn-play" href="/game?mp" style="background:rgba(11,23,36,.6);color:#fff;border:1px solid rgba(255,255,255,.35);box-shadow:0 4px 0 rgba(255,255,255,.16)"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 11a3 3 0 1 0-3-3 3 3 0 0 0 3 3zm-8 0a3 3 0 1 0-3-3 3 3 0 0 0 3 3zm0 2c-2.3 0-7 1.2-7 3.5V19h14v-2.5C15 14.200 10.300 13 8 13zm8 0c-.3 0-.6 0-1 .1a4.200 4.200 0 0 1 2 3.400V19h6v-2.500C23 14.200 18.300 13 16 13z"/></svg> Play multiplayer</a>
+<a class="btn-sec" href="#how">How it works ↓</a>
+</div>
+<p class="live" id="live" hidden><span class="dot" aria-hidden="true"></span><span id="liveTxt"></span> <a href="/game?mp">Join the open match</a></p>
+</div>
+</section>
+
+<section class="band" id="how"><div class="in">
+<div class="headrow"><div><span class="kick">How a match works</span><h2>One map.<br><em>One winner.</em></h2></div>
+<p class="sub">Four moments from one battle. You are the orange nation. Every picture below was drawn from the same match.</p></div>
+<div class="frames">
+ <article class="frame"><canvas id="fr1" width="480" height="270" aria-label="A small orange nation placed on an empty map among grey AI nations"></canvas><span class="when">0:00</span><div class="cap"><span class="n" aria-hidden="true">1</span><h3>Drop in</h3><p>Click any open land and your nation appears there with an army ready to move. Grey AI nations and other players land at the same moment.</p></div></article>
+ <article class="frame"><canvas id="fr2" width="480" height="270" aria-label="Nations spreading over empty land"></canvas><span class="when">First 15 seconds</span><div class="cap"><span class="n" aria-hidden="true">2</span><h3>Land rush</h3><p>Nobody can be attacked for 15 seconds. Click empty land beside your border and your territory flows into it until the troops you sent run out.</p></div></article>
+ <article class="frame"><canvas id="fr3" width="480" height="270" aria-label="Orange and red nations fighting along a border while a missile flies"></canvas><span class="when">0:15 onward</span><div class="cap"><span class="n" aria-hidden="true">3</span><h3>War</h3><p>Click a neighbour to push into them. Build towns, rail and ports for gold, then spend it on missiles, warships and boat landings.</p></div></article>
+ <article class="frame"><canvas id="fr4" width="480" height="270" aria-label="The orange nation covering most of the map"></canvas><span class="when">The end</span><div class="cap"><span class="n" aria-hidden="true">4</span><h3>Victory</h3><p>Hold 80% of the land, or be the last player standing, and the match is yours on the spot. Lose all your land and you are out.</p></div></article>
+</div>
+<div class="facts">
+ <div class="fact"><b>55%</b><span>Your army regrows fastest when it sits near 55% of its cap. Spend troops to keep it growing.</span></div>
+ <div class="fact"><b>15s</b><span>of peace at the start. Use it to grab as much empty land as you can.</span></div>
+ <div class="fact"><b>0</b><span>attacks from AI nations. They only hold land and bank gold, which is yours when you take them.</span></div>
+ <div class="fact"><b>80%</b><span>of the land wins the match. Surround an AI nation completely and it joins you at once.</span></div>
+</div>
+</div></section>
+
+<section class="band alt" id="terrain"><div class="in">
+<div class="headrow"><div><span class="kick">Terrain</span><h2>The land<br><em>fights back.</em></h2></div>
+<p class="sub">The same army crosses each kind of ground at a different pace. Watch the column: that is the real difference in march speed.</p></div>
+<div class="lands">
+ <article class="land"><svg class="scene" viewBox="0 0 320 180" role="img" aria-label="Rolling green hills with trees"><rect width="320" height="180" fill="#8ec25e"/><circle cx="262" cy="38" r="20" fill="#f3e58a"/><ellipse cx="70" cy="150" rx="150" ry="74" fill="#6aa043"/><ellipse cx="250" cy="160" rx="170" ry="70" fill="#5a9038"/><ellipse cx="150" cy="190" rx="220" ry="60" fill="#4c7e2f"/><g fill="#3d6a26"><rect x="52" y="86" width="4" height="16"/><circle cx="54" cy="80" r="11"/><rect x="92" y="94" width="4" height="14"/><circle cx="94" cy="90" r="9"/><rect x="226" y="98" width="4" height="16"/><circle cx="228" cy="92" r="12"/></g><g stroke="#3d6a26" stroke-width="2" stroke-linecap="round"><path d="M130 122l3-8M136 122l0-9M142 122l-3-8M190 132l3-8M196 132l0-9M276 128l3-8M282 128l0-9"/></g><g class="march" style="--d:5s"><g transform="translate(0,150)"><path d="M18 -22v22" stroke="#07110d" stroke-width="2"/><path d="M18 -22l14 5-14 5z" fill="#f58231"/><circle cx="18" cy="2" r="5" fill="#07110d"/><circle cx="6" cy="2" r="5" fill="#07110d"/><circle cx="-6" cy="2" r="5" fill="#07110d"/></g></g></svg>
+  <div class="b"><h3>Grassland</h3><p class="say">Open country. Cheap to take, quick to cross, and it feeds the biggest armies.</p>
+  <div class="meter"><span>Cost to take</span><b>×1</b><i style="--v:33%"></i></div><div class="meter"><span>March speed</span><b>Full</b><i style="--v:100%"></i></div><div class="meter"><span>Troop growth</span><b>100%</b><i style="--v:100%"></i></div></div></article>
+ <article class="land"><svg class="scene" viewBox="0 0 320 180" role="img" aria-label="Snowy ground with pine trees and falling snow"><rect width="320" height="180" fill="#b9cfdd"/><ellipse cx="80" cy="160" rx="160" ry="62" fill="#e6eef3"/><ellipse cx="260" cy="170" rx="170" ry="66" fill="#f4f8fa"/><ellipse cx="150" cy="196" rx="230" ry="56" fill="#ffffff"/><g><path d="M60 112l16-34 16 34z" fill="#2f5d58"/><path d="M64 96l12-26 12 26z" fill="#3a726b"/><path d="M70 78l6-12 6 12z" fill="#fff"/><path d="M228 118l18-40 18 40z" fill="#2f5d58"/><path d="M233 100l13-30 13 30z" fill="#3a726b"/><path d="M240 80l6-14 6 14z" fill="#fff"/><path d="M120 104l10-22 10 22z" fill="#2f5d58"/><path d="M126 90l4-10 4 10z" fill="#fff"/></g><g fill="#fff" class="snowf"><circle cx="30" cy="10" r="2.5"/><circle cx="110" cy="-30" r="2"/><circle cx="170" cy="20" r="2.5"/><circle cx="210" cy="-50" r="2"/><circle cx="290" cy="0" r="2.5"/><circle cx="150" cy="-80" r="2"/><circle cx="60" cy="-60" r="2"/><circle cx="260" cy="-100" r="2.5"/></g><g class="march" style="--d:7.5s"><g transform="translate(0,150)"><path d="M18 -22v22" stroke="#07110d" stroke-width="2"/><path d="M18 -22l14 5-14 5z" fill="#f58231"/><circle cx="18" cy="2" r="5" fill="#07110d"/><circle cx="6" cy="2" r="5" fill="#07110d"/><circle cx="-6" cy="2" r="5" fill="#07110d"/></g></g></svg>
+  <div class="b"><h3>Snowfield</h3><p class="say">Frozen ground. Twice the price, a slower advance, and thinner recruitment once you hold it.</p>
+  <div class="meter" style="--c:#9fd0ea"><span>Cost to take</span><b>×2</b><i style="--v:66%"></i></div><div class="meter" style="--c:#9fd0ea"><span>March speed</span><b>⅔</b><i style="--v:67%"></i></div><div class="meter" style="--c:#9fd0ea"><span>Troop growth</span><b>60%</b><i style="--v:60%"></i></div></div></article>
+ <article class="land"><svg class="scene" viewBox="0 0 320 180" role="img" aria-label="Rocky mountain peaks with snow caps"><rect width="320" height="180" fill="#9aa7ad"/><path d="M-10 180L70 46l50 84 36-52 70 102z" fill="#6f665b"/><path d="M70 46l50 84-30 50H40z" fill="#5c544a"/><path d="M70 46l-16 28 12-5 8 10 9-9 5 6z" fill="#f4f6f7"/><path d="M120 180L214 30l116 150z" fill="#857a6d"/><path d="M214 30l116 150h-80z" fill="#6a6156"/><path d="M214 30l-22 35 14-6 10 12 12-11 10 8z" fill="#f4f6f7"/><path d="M0 180c60-26 120-26 180-8s100 14 140-6v14z" fill="#4e463e"/><path d="M40 168c40-10 60-18 90-14s60-6 80-22 40-18 60-34" fill="none" stroke="#d8cfbf" stroke-width="2" stroke-dasharray="5 6" opacity=".7"/><g class="march" style="--d:10.5s"><g transform="translate(0,156)"><path d="M18 -22v22" stroke="#07110d" stroke-width="2"/><path d="M18 -22l14 5-14 5z" fill="#f58231"/><circle cx="18" cy="2" r="5" fill="#07110d"/><circle cx="6" cy="2" r="5" fill="#07110d"/><circle cx="-6" cy="2" r="5" fill="#07110d"/></g></g></svg>
+  <div class="b"><h3>Mountain</h3><p class="say">High ground. Three times the price and a crawl to cross, which makes it a wall worth hiding behind.</p>
+  <div class="meter" style="--c:#c9b59a"><span>Cost to take</span><b>×3</b><i style="--v:100%"></i></div><div class="meter" style="--c:#c9b59a"><span>March speed</span><b>½</b><i style="--v:48%"></i></div><div class="meter" style="--c:#c9b59a"><span>Troop growth</span><b>35%</b><i style="--v:35%"></i></div></div></article>
+ <article class="land"><svg class="scene" viewBox="0 0 320 180" role="img" aria-label="Open sea with a small island and a boat"><rect width="320" height="180" fill="#1d4f82"/><rect y="120" width="320" height="60" fill="#173f6b"/><ellipse cx="250" cy="62" rx="46" ry="16" fill="#e3d6a2"/><ellipse cx="250" cy="57" rx="34" ry="11" fill="#6aa043"/><g fill="none" stroke="#7fb4e0" stroke-width="2.5" stroke-linecap="round" opacity=".7"><path class="wave" d="M10 40h110"/><path class="wave" d="M150 96h150"/><path class="wave" d="M20 132h130"/><path class="wave" d="M190 158h110"/></g><g class="march" style="--d:6.500s"><g transform="translate(0,112)"><g class="bob"><path d="M-22 0h50l-8 12h-34z" fill="#f58231"/><path d="M-22 0h50" stroke="#07110d" stroke-width="2"/><rect x="-2" y="-12" width="14" height="12" fill="#f1ecdd"/><path d="M-30 14h64" stroke="#cfe6f7" stroke-width="2" stroke-linecap="round" opacity=".8"/></g></g></g></svg>
+  <div class="b"><h3>Water</h3><p class="say">No army walks across it. Boats carry troops, trade ships carry gold, and warships and submarines hunt both.</p>
+  <div class="meter" style="--c:#5fb3e8"><span>On foot</span><b>Blocked</b><i style="--v:0%"></i></div><div class="meter" style="--c:#5fb3e8"><span>By boat</span><b>Fast</b><i style="--v:100%"></i></div><div class="meter" style="--c:#5fb3e8"><span>Troop growth</span><b>None</b><i style="--v:0%"></i></div></div></article>
+</div>
+</div></section>
+
+<section class="band" id="economy"><div class="in">
+<div class="headrow"><div><span class="kick">Economy</span><h2>Land is<br><em>money.</em></h2></div>
+<p class="sub">Gold pays for everything you build. It comes from land, from trains, from ships that reach another port, and from the nations you take.</p></div>
+<div class="eco">
+ <figure class="loop" style="margin:0"><svg viewBox="0 0 640 300" role="img" aria-label="A factory linked by rail to two towns and a port, with a trade ship sailing to another nation's port">
+  <rect width="640" height="300" fill="#173f6b"/>
+  <path d="M0 0h380c30 30 10 70 30 110s-30 80-10 120-20 60-60 70H0z" fill="#f58231"/>
+  <path d="M470 0h170v150c-40 14-70 6-100-10s-80-30-80-70 0-50 10-70z" fill="#e6194b"/>
+  <path d="M0 0h380c30 30 10 70 30 110s-30 80-10 120-20 60-60 70H0z" fill="none" stroke="#a9541a" stroke-width="3"/>
+  <path d="M470 0h170v150c-40 14-70 6-100-10s-80-30-80-70 0-50 10-70z" fill="none" stroke="#8f0f2c" stroke-width="3"/>
+  <g stroke="#07110d" stroke-width="7" stroke-linecap="round" opacity=".45"><path d="M118 92H310V120M118 92V236H190M118 92V206H366"/></g>
+  <g stroke="#fff" stroke-width="3.5" stroke-linecap="round"><path d="M118 92H310V120M118 92V236H190M118 92V206H366"/></g>
+  <path d="M374 204L560 86" stroke="#cfe6f7" stroke-width="2" stroke-dasharray="3 9" stroke-linecap="round" opacity=".7"/>
+  <g class="train"><g><rect x="-13" y="-6" width="26" height="12" rx="3" fill="#07110d" stroke="#fff" stroke-width="1.5"/><circle cx="9" cy="0" r="2" fill="#ffe9a8"/></g></g>
+  <g class="train2"><g><rect x="-13" y="-6" width="26" height="12" rx="3" fill="#07110d" stroke="#fff" stroke-width="1.5"/><circle cx="9" cy="0" r="2" fill="#ffe9a8"/></g></g>
+  <g class="ship"><g transform="rotate(-32.4)"><path d="M-18 -7h28l10 7-10 7h-28z" fill="#1b241e" stroke="#fff" stroke-width="1.5"/><rect x="-12" y="-4" width="7" height="8" fill="#f58231"/><rect x="-3" y="-4" width="7" height="8" fill="#b9f55c"/></g></g>
+  <g><rect x="96" y="70" width="44" height="34" rx="3" fill="#1b241e" stroke="#fff" stroke-width="2"/><path d="M100 70l8-10v10l8-10v10l8-10v10" fill="#1b241e" stroke="#fff" stroke-width="2" stroke-linejoin="round"/><rect x="128" y="52" width="7" height="18" fill="#1b241e" stroke="#fff" stroke-width="2"/></g>
+  <g fill="#f1ecdd" stroke="#07110d" stroke-width="2"><path d="M294 132v-14l16-12 16 12v14z"/><path d="M174 248v-14l16-12 16 12v14z"/></g>
+  <g fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round"><circle cx="366" cy="206" r="13" fill="#1b241e"/><path d="M366 199v13M360 208c0 5 12 5 12 0M362 202h8"/><circle cx="560" cy="84" r="13" fill="#1b241e"/><path d="M560 77v13M554 86c0 5 12 5 12 0M556 80h8"/></g>
+  <g font-family="DM Sans,system-ui,sans-serif" font-weight="700" font-size="15" text-anchor="middle"><g class="coin"><text x="310" y="92" fill="#fff" stroke="#07110d" stroke-width="3" paint-order="stroke">+4,000</text></g><g class="coin" style="animation-delay:1.300s"><text x="190" y="212" fill="#fff" stroke="#07110d" stroke-width="3" paint-order="stroke">+4,000</text></g><g class="coin" style="animation-delay:.600s"><text x="560" y="56" fill="#b9f55c" stroke="#07110d" stroke-width="3" paint-order="stroke">×1.5</text></g></g>
+  <g font-family="Barlow Condensed,system-ui,sans-serif" font-weight="800" font-size="17" fill="#07110d" letter-spacing=".06em"><text x="92" y="50">FACTORY</text><text x="214" y="262">TOWN</text><text x="334" y="134">TOWN</text><text x="318" y="242">PORT</text></g>
+  <text x="566" y="124" font-family="Barlow Condensed,system-ui,sans-serif" font-weight="800" font-size="17" fill="#fff" text-anchor="middle" letter-spacing=".06em">THEIR PORT</text>
+ </svg><figcaption>A factory lays rail to every town and port inside its area, always in straight legs with square corners. Trains pay at each stop. Trade ships pay only when they dock at a different port, and another nation's port pays three times what your own does.</figcaption></figure>
+ <div class="ledger"><h3>Where gold comes from</h3>
+  <dl><dt>Land you hold<small>every second, plus 0.3 for each tile</small></dt><dd>150</dd>
+  <dt>A train reaching a stop<small>cities level up and pay more</small></dt><dd>4,000</dd>
+  <dt>A trade ship docking<small>×1.5 at their port, ×0.5 at yours</small></dt><dd>8,000+</dd>
+  <dt>Knocking a nation out<small>on top of all the gold it banked</small></dt><dd>25,000</dd></dl>
+  <p class="fine">Gold is match money. It is not SOL, it has no cash value, and it resets every match.</p></div>
+</div>
+<div class="shelf" aria-label="What gold buys">
+ <div class="buy"><svg viewBox="0 0 40 40" fill="none" stroke="#fff" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"><path d="M8 34V19l12-10 12 10v15z"/><path d="M17 34v-9h6v9" stroke="#b9f55c"/></svg><b>Town</b><span>250k</span></div>
+ <div class="buy"><svg viewBox="0 0 40 40" fill="none" stroke="#fff" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"><path d="M5 34V20l8-7v7l8-7v7l8-7v21z"/><path d="M31 13V5h4v29" stroke="#b9f55c"/></svg><b>Factory</b><span>150k</span></div>
+ <div class="buy"><svg viewBox="0 0 40 40" fill="none" stroke="#fff" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"><circle cx="20" cy="8" r="3" stroke="#b9f55c"/><path d="M20 11v23M12 17h16M7 24c0 13 26 13 26 0"/></svg><b>Port</b><span>100k</span></div>
+ <div class="buy"><svg viewBox="0 0 40 40" fill="none" stroke="#fff" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"><path d="M5 34h30M9 34l6-8h10"/><path d="M14 25L30 8l3 3-14 16z" stroke="#b9f55c"/></svg><b>Launcher</b><span>200k</span></div>
+ <div class="buy"><svg viewBox="0 0 40 40" fill="none" stroke="#fff" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"><path d="M20 5l-3 6v14l-5 6h16l-5-6V11z"/><path d="M17 31l3 5 3-5" stroke="#b9f55c"/></svg><b>Missile</b><span>100k</span></div>
+ <div class="buy"><svg viewBox="0 0 40 40" fill="none" stroke="#fff" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"><path d="M20 5l13 5v10c0 8-6 13-13 16-7-3-13-8-13-16V10z"/><path d="M14 20l4 4 8-9" stroke="#b9f55c"/></svg><b>Interceptor</b><span>150k</span></div>
+ <div class="buy"><svg viewBox="0 0 40 40" fill="none" stroke="#fff" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"><path d="M4 24h32l-5 9H9z"/><path d="M14 24v-7h10v7M19 17v-7M24 20h7" stroke="#b9f55c"/></svg><b>Warship</b><span>150k</span></div>
+ <div class="buy"><svg viewBox="0 0 40 40" fill="none" stroke="#fff" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"><path d="M5 24c0-5 6-7 15-7s15 2 15 7-6 7-15 7-15-2-15-7z"/><path d="M17 17v-6h6v6M23 12h5" stroke="#b9f55c"/></svg><b>Sub base</b><span>200k</span></div>
+</div>
+</div></section>
+
+<section class="band alt" id="create"><div class="in">
+<div class="maker">
+ <svg viewBox="0 0 560 380" role="img" aria-label="The map maker: a region of the world selected, with three nation pins">
+  <rect width="560" height="380" fill="#0f2a44"/>
+  <g stroke="#1d4470" stroke-width="1"><path d="M0 95h560M0 190h560M0 285h560M93 0v380M186 0v380M280 0v380M373 0v380M466 0v380"/></g>
+  <g fill="#3c6b3f" stroke="#28492b" stroke-width="2"><path d="M40 120c30-40 90-50 140-30s60 10 80 40-10 60-50 70-40 50-90 40-110-60-80-120z"/><path d="M300 70c40-30 120-30 170 0s60 80 30 120-70 20-110 40-80-10-100-50-30-80 10-110z"/><path d="M330 280c30-20 80-10 100 20s-10 50-50 50-80-40-50-70z"/><path d="M90 300c20-14 50-8 56 12s-20 30-44 24-30-24-12-36z"/></g>
+  <g fill="#d9e4ea" opacity=".9"><path d="M330 78c30-16 80-16 110 0-30 14-80 14-110 0z"/></g>
+  <g fill="#7a7062"><path d="M150 140l14-22 14 22zM176 150l12-18 12 18zM410 150l16-26 16 26z"/></g>
+  <rect x="120" y="60" width="350" height="210" fill="rgba(185,245,92,.08)" stroke="#b9f55c" stroke-width="2.5" stroke-dasharray="9 7"/>
+  <g fill="#b9f55c"><rect x="114" y="54" width="12" height="12"/><rect x="464" y="54" width="12" height="12"/><rect x="114" y="264" width="12" height="12"/><rect x="464" y="264" width="12" height="12"/></g>
+  <g font-family="DM Sans,system-ui,sans-serif" font-weight="700" font-size="15"><g><circle cx="196" cy="176" r="7" fill="#f58231" stroke="#fff" stroke-width="2.5"/><rect x="210" y="162" width="98" height="28" rx="6" fill="#07110d"/><text x="220" y="181" fill="#fff">Northmark</text></g><g><circle cx="392" cy="118" r="7" fill="#e6194b" stroke="#fff" stroke-width="2.5"/><rect x="286" y="104" width="94" height="28" rx="6" fill="#07110d"/><text x="296" y="123" fill="#fff">Rivermouth</text></g><g><circle cx="430" cy="210" r="7" fill="#2f80ed" stroke="#fff" stroke-width="2.5"/><rect x="330" y="226" width="96" height="28" rx="6" fill="#07110d"/><text x="340" y="245" fill="#fff">Sable Coast</text></g></g>
+  <g font-family="DM Sans,system-ui,sans-serif" font-weight="700" font-size="14"><rect x="14" y="14" width="532" height="34" rx="8" fill="#07110d" opacity=".92"/><rect x="20" y="19" width="92" height="24" rx="6" fill="#b9f55c"/><text x="34" y="36" fill="#07110d">Real world</text><text x="132" y="36" fill="#cfd8cc">Paint</text><text x="190" y="36" fill="#cfd8cc">Nation pins</text><text x="292" y="36" fill="#cfd8cc">Test in a match</text><text x="470" y="36" fill="#b9f55c">3 nations</text></g>
+ </svg>
+ <div><span class="kick">Map maker</span><h2>Any place.<br><em>Your war.</em></h2>
+ <ol class="steps" style="margin-top:34px">
+  <li><div><h3>Pick a place</h3><p>Start from a real region of the world, upload a picture, or paint land, water, snow and mountains by hand.</p></div></li>
+  <li><div><h3>Name the nations</h3><p>Drop pins where AI nations should start and give each one a name.</p></div></li>
+  <li><div><h3>Play it</h3><p>Test the map in a match straight away. Maps save on your device today; sharing them and earning from them are planned.</p></div></li>
+ </ol>
+ <a class="btn-line" href="/create">Open the map maker →</a></div>
+</div>
+</div></section>
+
+<section class="band"><div class="in">
+<div class="hide"><div><span class="kick">The Hideout</span><h3 style="margin-top:14px">Your base earns while you sleep.</h3><p>A Mint that makes Credits around the clock, a Vault that holds them until you collect, and a Relay that pays out for every match. Credits buy skins, borders and colours.</p><a class="btn-line" href="/hideout" style="margin-top:22px">Visit the Hideout →</a></div>
+<div class="vault" aria-hidden="true"><span id="vaultN">120</span><small>Credits waiting</small></div></div>
+</div></section>
+
+<section class="cta-sec">
+<div class="glow"></div>
+<h2>Ready to<br><em style="color:var(--gold);font-style:normal">take everything?</em></h2>
+<p>Free to play. No sign-up needed.</p>
+<div class="hero-btns"><a class="btn-play" href="/game" style="font-size:19px;padding:18px 40px">Play solo</a><a class="btn-play" href="/game?mp" style="font-size:19px;padding:18px 40px;background:transparent;color:#fff;border:1px solid rgba(255,255,255,.35)">Play multiplayer</a></div>
+</section>
+
+<section class="band" style="padding-top:60px;padding-bottom:60px"><div class="in">
+<details class="future">
+<summary>Planned: real bounties, fees and creator rewards</summary>
+<p>Multiplayer matches are live as free test games. Nothing on this site handles real money yet. The plan is a SOL buy-in for each match: 7.5% of it would be taken as fees (2.5% to the people who made the map, 5% to Moneyfront) and the other 92.5% would become the player's bounty, which goes to whoever eliminates them. Only the match winner would be paid: they take the whole pot, including bounties other survivors still hold. None of that is switched on.</p>
+</details>
+</div></section>
+
+<footer><span>Moneyfront · Prototype · Play money only</span><a href="/math">Game math</a><a href="/fair">Provably fair</a><a href="/hideout">Hideout</a><a href="/terms">Terms</a></footer>
+
+<script src="/config.js"></script>
+<script>(function(){var u=window.MF_COMMUNITY||'';if(!/^https:\/\//.test(u))return;document.querySelectorAll('.hero-btns').forEach(function(b){var l=document.createElement('a');l.className='btn-play';l.href=u;l.target='_blank';l.rel='noopener';l.textContent='Join the community';l.style.cssText='background:#5865f2;color:#fff';var sec=b.querySelector('.btn-sec');b.insertBefore(l,sec)})})();</script>
+<script>
+// Steam edition: no SOL, no wallet, no bounty talk.
+if(window.MF_EDITION==='steam'){document.querySelectorAll('.nav .acts .pill,.nav .tag').forEach(e=>e.remove());const f=document.querySelector('.future');if(f)f.closest('section').remove();const l=document.querySelector('.lead');if(l)l.textContent='Claim land, grow your army and outlast every rival. AI nations never attack you: conquer them for the gold that pays for cities, ports and missiles. Win matches to earn Credits and unlock skins for your nation.';const e=document.querySelector('.eyebrow');if(e)e.textContent='Territory · Strategy · Conquest';document.querySelectorAll('footer a[href="/terms"]').forEach(a=>a.remove());const fs=document.querySelector('footer span');if(fs)fs.textContent='Moneyfront';const fn=document.querySelector('.ledger .fine');if(fn)fn.textContent='Gold is match money. It resets every match.'}
+</script>
+<script>
+// Hero background: clean terrain map computed at screen resolution
+(function(){
+const bg=document.getElementById('bg'),bx=bg.getContext('2d');
+function noise(seed,gw,gh){const R=[];let s=seed;const rnd=()=>(s=(s*16807)%2147483647)/2147483647;for(let i=0;i<(gw+1)*(gh+1);i++)R.push(rnd());const sm=t=>t*t*(3-2*t);return(x,y)=>{const fx=x*gw,fy=y*gh,ix=Math.min(gw-1,Math.floor(fx)),iy=Math.min(gh-1,Math.floor(fy)),tx=sm(fx-ix),ty=sm(fy-iy),a=R[iy*(gw+1)+ix],b=R[iy*(gw+1)+ix+1],c=R[(iy+1)*(gw+1)+ix],d=R[(iy+1)*(gw+1)+ix+1];return a+(b-a)*tx+(c-a)*ty+(a-b-c+d)*tx*ty}}
+const seed=1+Math.floor(Math.random()*2e9);
+const n1=noise(seed,4,3),n2=noise(seed+3,9,6),n3=noise(seed+9,18,12),n4=noise(seed+17,36,24);
+const elevAt=(u,v)=>n1(u,v)*.52+n2(u,v)*.28+n3(u,v)*.13+n4(u,v)*.07-Math.hypot(u-.5,v-.5)*.32;
+// Water level from a coarse sample
+const samp=[];for(let y=0;y<60;y++)for(let x=0;x<96;x++)samp.push(elevAt(x/96,y/60));
+samp.sort((a,b)=>a-b);
+const THR=samp[Math.floor(samp.length*.4)],EMAX=samp[samp.length-1];
+// Region sites in normalized space, relaxed on a coarse grid
+const N=55,sites=[];
+while(sites.length<N){const u=Math.random(),v=Math.random();if(elevAt(u,v)>THR)sites.push([u,v])}
+for(let it=0;it<4;it++){
+ const sx=new Float64Array(N),sy=new Float64Array(N),c=new Float64Array(N);
+ for(let y=0;y<90;y++)for(let x=0;x<144;x++){const u=x/144,v=y/90;if(elevAt(u,v)<=THR)continue;let b=0,bd=9;for(let k=0;k<N;k++){const dx=u-sites[k][0],dy=(v-sites[k][1])*.62,d=dx*dx+dy*dy;if(d<bd){bd=d;b=k}}sx[b]+=u;sy[b]+=v;c[b]++}
+ for(let k=0;k<N;k++)if(c[k])sites[k]=[sx[k]/c[k],sy[k]/c[k]];
+}
+// Neighbours and ownership on the coarse grid
+const nb=Array.from({length:N},()=>new Set());
+const coarse=new Int16Array(144*90).fill(-1);
+for(let y=0;y<90;y++)for(let x=0;x<144;x++){const u=x/144,v=y/90;if(elevAt(u,v)<=THR)continue;let b=0,bd=9;for(let k=0;k<N;k++){const dx=u-sites[k][0],dy=(v-sites[k][1])*.62,d=dx*dx+dy*dy;if(d<bd){bd=d;b=k}}coarse[y*144+x]=b}
+for(let y=0;y<90;y++)for(let x=0;x<144;x++){const a=coarse[y*144+x];if(a<0)continue;if(x<143){const b=coarse[y*144+x+1];if(b>=0&&b!==a){nb[a].add(b);nb[b].add(a)}}if(y<89){const b=coarse[(y+1)*144+x];if(b>=0&&b!==a){nb[a].add(b);nb[b].add(a)}}}
+const NB=nb.map(s=>[...s]);
+const NATIONS=10;
+const PAL=[[74,144,226],[226,92,92],[240,170,60],[150,110,220],[60,190,160],[230,120,180],[120,200,90],[90,170,230],[220,200,80],[200,130,90]];
+const owner=new Int8Array(N).fill(-1);
+const starts=[...Array(N).keys()].sort(()=>Math.random()-.5);
+for(let i=0,p=0;i<N&&p<NATIONS;i++){const k=starts[i];if(NB[k].every(n=>owner[n]<0)){owner[k]=p++}}
+// Full-resolution buffers
+let W=0,H=0,rid=null,base=null,img=null,dirty=true;
+const stops=[[0,92,150,62],[.2,112,164,66],[.38,140,170,72],[.52,170,172,98],[.64,192,178,128],[.76,204,188,150],[.88,224,216,200],[1,246,244,240]];
+function terrain(e){let i=0;while(i<stops.length-2&&e>=stops[i+1][0])i++;const a=stops[i],b=stops[i+1],t=Math.max(0,Math.min(1,(e-a[0])/(b[0]-a[0])));return[a[1]+(b[1]-a[1])*t,a[2]+(b[2]-a[2])*t,a[3]+(b[3]-a[3])*t]}
+function build(){
+ const cw=bg.clientWidth,ch=bg.clientHeight;
+ const sc=Math.min(1,1600/cw);
+ W=Math.max(1,Math.round(cw*sc));H=Math.max(1,Math.round(ch*sc));
+ bg.width=W;bg.height=H;
+ rid=new Int16Array(W*H);base=new Uint8ClampedArray(W*H*3);
+ const asp=H/W;
+ const el=new Float32Array(W*H);
+ for(let y=0;y<H;y++)for(let x=0;x<W;x++)el[y*W+x]=elevAt(x/W,y/H);
+ for(let y=0;y<H;y++)for(let x=0;x<W;x++){
+  const i=y*W+x,e=el[i];
+  if(e<=THR){
+   rid[i]=-1;
+   const depth=Math.min(1,(THR-e)/.12);
+   base[i*3]=28+(1-depth)*26;base[i*3+1]=64+(1-depth)*34;base[i*3+2]=120+(1-depth)*30;
+   continue;
+  }
+  const u=x/W,v=y/H;let b=0,bd=9;
+  for(let k=0;k<N;k++){const dx=u-sites[k][0],dy=(v-sites[k][1])*.62,d=dx*dx+dy*dy;if(d<bd){bd=d;b=k}}
+  rid[i]=b;
+  const l=el[y*W+Math.max(0,x-1)],r=el[y*W+Math.min(W-1,x+1)],up=el[Math.max(0,y-1)*W+x],dn=el[Math.min(H-1,y+1)*W+x];
+  const sh=Math.max(.86,Math.min(1.12,1+((l-r)+(up-dn))*W*.012));
+  const c=terrain((e-THR)/(EMAX-THR));
+  base[i*3]=c[0]*sh;base[i*3+1]=c[1]*sh;base[i*3+2]=c[2]*sh;
+ }
+ img=bx.createImageData(W,H);dirty=true;
+}
+function paint(){
+ const d=img.data;
+ for(let y=0;y<H;y++)for(let x=0;x<W;x++){
+  const i=y*W+x,p=i*4,k=rid[i];
+  let r=base[i*3],g=base[i*3+1],b=base[i*3+2];
+  if(k>=0){
+   const o=owner[k];
+   if(o>=0){const c=PAL[o],lum=(r*.3+g*.59+b*.11)/150;r=c[0]*lum;g=c[1]*lum;b=c[2]*lum}
+   const kr=x<W-1?rid[i+1]:k,kd=y<H-1?rid[i+W]:k;
+   if((kr>=0&&kr!==k)||(kd>=0&&kd!==k)){
+    const or=kr>=0&&kr!==k?owner[kr]:owner[kd];
+    if(o!==or&&(o>=0||or>=0)){r=r*.4+255*.45;g=g*.4+255*.45;b=b*.4+255*.45}
+    else{r*=.93;g*=.93;b*=.93}
+   }
+  }else{
+   const kl=x>0?rid[i-1]:-1,kr2=x<W-1?rid[i+1]:-1,ku=y>0?rid[i-W]:-1,kd2=y<H-1?rid[i+W]:-1;
+   if(kl>=0||kr2>=0||ku>=0||kd2>=0){r+=30;g+=40;b+=34}
+  }
+  d[p]=r;d[p+1]=g;d[p+2]=b;d[p+3]=255;
+ }
+ bx.putImageData(img,0,0);
+}
+let last=0,steps=0;
+function expand(){
+ const order=[...Array(NATIONS).keys()].sort(()=>Math.random()-.5);
+ let grew=false;
+ for(const p of order){
+  const front=[];
+  for(let k=0;k<N;k++)if(owner[k]===p)for(const n of NB[k])if(owner[n]<0)front.push(n);
+  if(front.length){owner[front[Math.random()*front.length|0]]=p;grew=true}
+ }
+ return grew;
+}
+// Static map: grow the nations a few rounds up front, then draw once (redraw only on resize)
+for(let i=0;i<5;i++)expand();
+function draw(){build();paint()}
+let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(draw,200)});
+requestAnimationFrame(draw);
+})();
+</script>
+<script>
+// Four frames of one small battle, drawn the way the game draws its map.
+(function(){
+const GW=120,GH=68,N=GW*GH;let s=20261207;const rnd=()=>(s=(s*16807)%2147483647)/2147483647;
+function noise(gw,gh){const R=[];for(let i=0;i<(gw+1)*(gh+1);i++)R.push(rnd());const sm=t=>t*t*(3-2*t);return(x,y)=>{const fx=x*gw,fy=y*gh,x0=Math.floor(fx),y0=Math.floor(fy),tx=sm(fx-x0),ty=sm(fy-y0),a=R[y0*(gw+1)+x0],b=R[y0*(gw+1)+x0+1],c=R[(y0+1)*(gw+1)+x0],d=R[(y0+1)*(gw+1)+x0+1];return a+(b-a)*tx+(c-a)*ty+(a-b-c+d)*tx*ty}}
+const n1=noise(4,3),n2=noise(9,6),n3=noise(18,12),m1=noise(7,5);
+const terr=new Int8Array(N);// -1 water, 0 grass, 1 snow, 2 mountain
+for(let y=0;y<GH;y++)for(let x=0;x<GW;x++){const u=x/GW,v=y/GH,e=n1(u,v)*.55+n2(u,v)*.3+n3(u,v)*.15-Math.hypot((u-.5)*1.1,(v-.5)*1.25)*.42+.13;
+ terr[y*GW+x]=e<.34?-1:e>.64&&m1(u,v)>.56?2:v<.24&&m1(u,v)<.5?1:0}
+const COL=['#f58231','#e6194b','#2f80ed'],GREY=['#8c918b','#9c9a90','#7f8890','#a39d95'],NAME=['YOU','VEX','MAKO'];
+const own=new Int16Array(N).fill(-1);const front=[];
+const nb=i=>{const x=i%GW,o=[];if(x>0)o.push(i-1);if(x<GW-1)o.push(i+1);if(i>=GW)o.push(i-GW);if(i<N-GW)o.push(i+GW);return o};
+function land(u0,u1,v0,v1){for(let t=0;t<4000;t++){const x=Math.floor((u0+rnd()*(u1-u0))*GW),y=Math.floor((v0+rnd()*(v1-v0))*GH),i=y*GW+x;if(terr[i]===0&&own[i]<0&&nb(i).every(k=>terr[k]>=0))return i}return -1}
+const starts=[land(.22,.36,.4,.62),land(.6,.78,.3,.5),land(.4,.6,.66,.85)];
+for(let k=0;k<9;k++){let i=-1;for(let t=0;t<60&&i<0;t++){const c=land(.08,.92,.1,.9);if(c>=0&&starts.every(q=>q<0||Math.hypot(q%GW-c%GW,(q/GW|0)-(c/GW|0))>13))i=c}starts.push(i)}
+function disc(id,c,r){if(c<0)return;const cx=c%GW,cy=c/GW|0;for(let dy=-r;dy<=r;dy++)for(let dx=-r;dx<=r;dx++){if(dx*dx+dy*dy>r*r)continue;const x=cx+dx,y=cy+dy;if(x<0||y<0||x>=GW||y>=GH)continue;const i=y*GW+x;if(terr[i]>=0&&own[i]<0)own[i]=id}}
+starts.forEach((c,id)=>disc(id,c,2));
+// take up to n tiles for nation id from owner `from` (-1 = empty land), spreading from its border
+function grow(id,n,from){let got=0;for(let pass=0;pass<60&&got<n;pass++){const cand=[];for(let i=0;i<N;i++)if(own[i]===from&&terr[i]>=0&&nb(i).some(k=>own[k]===id))cand.push(i);if(!cand.length)break;
+  cand.sort(()=>rnd()-.5);for(const i of cand){if(got>=n)break;if(rnd()<(terr[i]===2?.3:terr[i]===1?.55:.9)){own[i]=id;got++}}}return got}
+const snap=()=>own.slice();
+const S1=snap();
+for(let r=0;r<14;r++){grow(0,34,-1);grow(1,30,-1);grow(2,28,-1);for(let g=3;g<starts.length;g++)grow(g,5,-1)}
+const S2=snap();
+for(let r=0;r<40;r++){grow(0,40,-1);grow(1,36,-1);grow(2,34,-1);for(let g=3;g<starts.length;g++)grow(g,2,-1)}
+for(let g=3;g<6;g++)grow(0,400,g);grow(0,170,1);grow(1,60,2);
+const S3=snap();
+for(let r=0;r<30;r++){grow(0,500,1);grow(0,500,2);for(let g=3;g<starts.length;g++)grow(0,400,g);grow(0,200,-1)}
+// leave one rival holding a corner so the win is 80-something percent, not a clean sweep
+const S4=snap();
+function rgb(h){return[parseInt(h.slice(1,3),16),parseInt(h.slice(3,5),16),parseInt(h.slice(5,7),16)]}
+function colOf(o,i){if(o>=0)return rgb(o<3?COL[o]:GREY[o%GREY.length]);const t=terr[i];if(t<0){const x=i%GW,y=i/GW|0;let near=false;for(let d=1;d<=2&&!near;d++)for(const k of[i-d,i+d,i-d*GW,i+d*GW])if(k>=0&&k<N&&terr[k]>=0)near=true;return near?[41,98,150]:[23,63,107]}return t===1?[225,233,238]:t===2?[138,128,118]:(x=>[106+x,160+x,67+x])(((i*2654435761>>>0)%9)-4)}
+function paint(id,O,extra){const cv=document.getElementById(id);if(!cv)return;const c=cv.getContext('2d'),W=cv.width,H=cv.height,cs=W/GW,img=c.createImageData(GW,GH);
+ for(let i=0;i<N;i++){let[r,g,b]=colOf(O[i],i);if(O[i]>=0&&nb(i).some(k=>O[k]!==O[i])){r*=.62;g*=.62;b*=.62}img.data[i*4]=r;img.data[i*4+1]=g;img.data[i*4+2]=b;img.data[i*4+3]=255}
+ const off=document.createElement('canvas');off.width=GW;off.height=GH;off.getContext('2d').putImageData(img,0,0);c.imageSmoothingEnabled=false;c.drawImage(off,0,0,GW,GH,0,0,W,GH*cs);
+ const cent=id=>{let sx=0,sy=0,n=0;for(let i=0;i<N;i++)if(O[i]===id){sx+=i%GW;sy+=i/GW|0;n++}return n?[sx/n*cs,sy/n*cs,n]:null};
+ const total=terr.reduce((a,t)=>a+(t>=0?1:0),0);
+ c.textAlign='center';c.textBaseline='middle';c.lineJoin='round';
+ for(let id=0;id<3;id++){const p=cent(id);if(!p||p[2]<8)continue;const big=id===0,fs=Math.max(13,Math.min(big?44:26,Math.sqrt(p[2])*1.15));c.font='900 '+fs+'px "Barlow Condensed",system-ui,sans-serif';c.lineWidth=fs/5;c.strokeStyle='rgba(7,17,13,.75)';c.strokeText(NAME[id],p[0],p[1]);c.fillStyle='#fff';c.fillText(NAME[id],p[0],p[1]);
+  if(extra&&extra.share&&id===0){const t=Math.round(p[2]/total*100)+'% of the land';c.font='700 '+Math.max(13,fs*.4)+'px "DM Sans",system-ui,sans-serif';c.lineWidth=4;c.strokeText(t,p[0],p[1]+fs*.72);c.fillText(t,p[0],p[1]+fs*.72)}}
+ if(extra&&extra.ring){const p=cent(0);for(const r of[16,26]){c.strokeStyle='rgba(255,255,255,'+(r===16?.95:.45)+')';c.lineWidth=2.5;c.beginPath();c.arc(p[0],p[1],r,0,7);c.stroke()}}
+ if(extra&&extra.war){const a=cent(0),b=cent(1);if(a&&b){
+   // chevrons along the push, a missile arc and its blast
+   const ang=Math.atan2(b[1]-a[1],b[0]-a[0]);c.save();c.translate((a[0]*.45+b[0]*.55),(a[1]*.45+b[1]*.55));c.rotate(ang);c.strokeStyle='#fff';c.lineWidth=4;c.lineCap='round';for(const dx of[-16,0,16]){c.beginPath();c.moveTo(dx-6,-9);c.lineTo(dx+4,0);c.lineTo(dx-6,9);c.stroke()}c.restore();
+   const mx=(a[0]+b[0])/2,my=Math.min(a[1],b[1])-70;c.setLineDash([3,6]);c.strokeStyle='rgba(255,255,255,.9)';c.lineWidth=2.5;c.beginPath();c.moveTo(a[0]-20,a[1]-10);c.quadraticCurveTo(mx,my,b[0]+18,b[1]-6);c.stroke();c.setLineDash([]);
+   const g=c.createRadialGradient(b[0]+18,b[1]-6,2,b[0]+18,b[1]-6,22);g.addColorStop(0,'rgba(255,245,190,1)');g.addColorStop(.4,'rgba(255,150,60,.9)');g.addColorStop(1,'rgba(255,90,40,0)');c.fillStyle=g;c.beginPath();c.arc(b[0]+18,b[1]-6,22,0,7);c.fill();c.strokeStyle='rgba(255,255,255,.8)';c.lineWidth=2;c.beginPath();c.arc(b[0]+18,b[1]-6,27,0,7);c.stroke()}}
+}
+function all(){paint('fr1',S1,{ring:1});paint('fr2',S2);paint('fr3',S3,{war:1});paint('fr4',S4,{share:1})}
+all();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(all);
+})();
+
+</script>
+<script>
+(function(){const box=document.getElementById('live'),t=document.getElementById('liveTxt');if(!box)return;
+ function upd(){fetch('/api/rooms',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(d=>{if(!d)return;const p=d.playing+d.waiting;
+  t.textContent=p?(d.matches?d.matches+(d.matches===1?' match':' matches')+' running, ':'')+(d.waiting?d.waiting+' waiting in the lobby.':p+' playing now.'):'The lobby is open. Start a match and share the link.';box.hidden=false}).catch(()=>{})}
+ upd();setInterval(upd,15000)})();
+</script>
+</body>
+</html>

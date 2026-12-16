@@ -1,0 +1,16 @@
+node_modules/
+.vercel/
+.env
+.env.*
+tools/pages/build/
+*.log
+.DS_Store
+Thumbs.db
+dist-steam/
+steam/node_modules/
+steam/release/
+data/
+
+# duplicate test copy of the project
+moneyfront-test/
+__pycache__/

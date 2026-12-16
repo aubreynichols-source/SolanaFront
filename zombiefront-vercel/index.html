@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ZombieFront · Hold the line</title>
+<meta name="description" content="ZombieFront: a top-down defence game in the browser. The dead come in waves off the beach. Build at the choke points, hold each line, and protect the town. Free, no download.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800;900&family=DM+Sans:wght@400;500;700&family=JetBrains+Mono:wght@500;600&family=Rajdhani:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0a0f0c;--bg2:#0d1511;--card:#111a15;--card2:#152019;--bd:#1f2f27;--fg:#edf1e6;--mut:#83958a;--lime:#b9f55c;--ink:#07110d;--gold:#ffd34d;--red:#ff8a7a}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 'DM Sans',system-ui,sans-serif}
+a{color:inherit}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+header{display:flex;align-items:center;justify-content:space-between;padding:18px 0}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.mk{display:inline-grid;place-items:center;width:34px;height:34px;background:var(--lime);color:var(--ink);font:900 24px/1 'Barlow Condensed',sans-serif;transform:skew(-8deg);border-radius:4px}
+.logo b{font:800 24px/1 'Barlow Condensed',sans-serif;letter-spacing:.04em;text-transform:uppercase}
+nav a{color:var(--mut);text-decoration:none;font:700 14px 'Rajdhani',sans-serif;letter-spacing:.08em;text-transform:uppercase;margin-left:18px}
+nav a:hover{color:var(--fg)}
+.hero{display:grid;grid-template-columns:1.05fr 1fr;gap:32px;align-items:center;padding:36px 0 28px}
+h1{font:900 clamp(44px,7vw,84px)/.95 'Barlow Condensed',sans-serif;text-transform:uppercase;letter-spacing:.01em;margin:0 0 14px}
+h1 em{font-style:normal;color:var(--lime)}
+.lead{font-size:19px;color:#cfd8cb;max-width:34em;margin:0 0 22px}
+.btn{display:inline-block;background:var(--lime);color:var(--ink);text-decoration:none;font:800 20px/1 'Barlow Condensed',sans-serif;text-transform:uppercase;letter-spacing:.06em;padding:16px 28px;border-radius:12px}
+.btn:hover{filter:brightness(1.08)}
+.btn.ghost{background:transparent;color:var(--fg);border:1px solid var(--bd);margin-left:10px}
+.sub{color:var(--mut);font-size:14px;margin-top:12px}
+.shot{border:1px solid var(--bd);border-radius:14px;overflow:hidden;background:var(--card);box-shadow:0 20px 60px #000a}
+.shot img{display:block;width:100%;height:auto}
+.row{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;padding:18px 0}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:18px}
+.card h3{margin:0 0 6px;font:800 22px/1 'Barlow Condensed',sans-serif;text-transform:uppercase;letter-spacing:.03em;color:var(--lime)}
+.card p{margin:0;color:#cfd8cb;font-size:15px}
+.stars{font:700 18px/1 'Rajdhani',sans-serif;letter-spacing:.1em;color:#3a463f}.stars b{color:var(--gold)}
+.how{padding:30px 0 10px}
+.how h2{font:800 34px/1 'Barlow Condensed',sans-serif;text-transform:uppercase;margin:0 0 14px}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;counter-reset:s}
+.steps div{background:var(--card2);border:1px solid var(--bd);border-radius:12px;padding:16px;font-size:15px;color:#cfd8cb}
+.steps div::before{counter-increment:s;content:counter(s);display:block;font:900 30px/1 'Barlow Condensed',sans-serif;color:var(--lime);margin-bottom:6px}
+.gallery{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:18px 0 30px}
+footer{border-top:1px solid var(--bd);padding:22px 0 40px;color:var(--mut);font-size:14px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+@media (max-width:800px){nav a:first-child{display:none}.hero{grid-template-columns:1fr}.row,.steps,.gallery{grid-template-columns:1fr}.btn.ghost{margin:10px 0 0}nav a{margin-left:12px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+ <header>
+  <a class="logo" href="/"><span class="mk">Z</span><b>ZombieFront</b></a>
+  <nav><a href="#how">How it plays</a><a href="/play">Play</a></nav>
+ </header>
+
+ <section class="hero">
+  <div>
+   <h1>Hold the <em>line.</em></h1>
+   <p class="lead">The dead come in waves off the beach. Build at the choke points, hold each line in turn, and keep them out of the town. Every one that gets in takes a civilian.</p>
+   <a class="btn" href="/play">Play now</a><a class="btn ghost" href="#how">How it plays</a>
+   <p class="sub">Free, in the browser, nothing to install. Works on a phone too.</p>
+  </div>
+  <div class="shot"><img src="/img/wave.jpg" alt="Wave 1 on the Beachfront: the horde comes off the beach toward the ramps up the seawall" width="1280" height="800"></div>
+ </section>
+
+ <section class="row">
+  <div class="card"><h3>Waves</h3><p>No day and night. Each wave is bigger than the last. Build in the gap, or press Send and bring them early.</p></div>
+  <div class="card"><h3>Civilians</h3><p>The town holds 100 people. Each zombie past the town line takes one. Lose them all and the level is lost.</p></div>
+  <div class="card"><h3>Stars</h3><p><span class="stars"><b>★★★</b></span> for 90% protected, <span class="stars"><b>★★</b>★</span> for 60%, one for any pass. Three levels and three modes per stop.</p></div>
+ </section>
+
+ <section class="how" id="how">
+  <h2>How it plays</h2>
+  <div class="steps">
+   <div>Read the markers: they show which beaches the next wave lands on and roughly how many.</div>
+   <div>Put turrets, mortars and MLRS at the tunnel mouths, set garrisons that release troops, and upgrade what holds.</div>
+   <div>Press Send. Watch the wave break on the first line; call the helicopter where it gets thick.</div>
+   <div>Clear the wave, pick an upgrade, spend the gold, and go again. Pass the level and the next one opens.</div>
+  </div>
+ </section>
+
+ <section class="gallery">
+  <div class="shot"><img src="/img/road.jpg" alt="The stop page: Virginia Beach, three levels, three modes" loading="lazy" width="1280" height="800"></div>
+  <div class="shot"><img src="/img/result.jpg" alt="The result screen: pass, three stars, 94% of the civilians protected" loading="lazy" width="1280" height="800"></div>
+ </section>
+
+ <footer>
+  <span>ZombieFront · The Road West · Virginia Beach to Santa Monica</span>
+  <span><a href="/play">Play</a></span>
+ </footer>
+</div>
+</body>
+</html>

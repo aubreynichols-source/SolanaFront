@@ -1,0 +1,39 @@
+{
+  "name": "frontline",
+  "version": "0.1.0",
+  "private": true,
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win --x64 --dir",
+    "dist:linux": "electron-builder --linux --dir"
+  },
+  "devDependencies": {
+    "electron": "^33.0.0",
+    "electron-builder": "^25.1.8"
+  },
+  "description": "Frontline desktop edition (Steam): no crypto, no real money",
+  "author": "Frontline",
+  "build": {
+    "appId": "com.frontline.game",
+    "productName": "Frontline",
+    "files": [
+      "main.js"
+    ],
+    "extraResources": [
+      {
+        "from": "../dist-steam",
+        "to": "dist-steam"
+      }
+    ],
+    "directories": {
+      "output": "release"
+    },
+    "win": {
+      "target": "dir"
+    },
+    "linux": {
+      "target": "dir"
+    }
+  }
+}

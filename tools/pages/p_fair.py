@@ -1,0 +1,71 @@
+from shell import page
+css = r"""
+.steps4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border:1px solid var(--bd);border-radius:14px;overflow:hidden;background:var(--card);margin:8px 0 34px}
+.st{padding:24px;border-right:1px solid var(--bd);min-width:0}.st:last-child{border-right:0}
+.st .n{font:900 56px/.85 var(--display);color:var(--lime)}
+.st h3{font:800 24px/1.05 var(--display);text-transform:uppercase;margin:12px 0 8px}
+.st p{color:#b3c2b7;font-size:16px;line-height:1.5;margin:0}
+.st code,.kv code,.out code{font:13px var(--mono);color:var(--fg);word-break:break-all}
+.check{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:0;padding:0;overflow:hidden;margin-bottom:30px}
+.check .ask{padding:26px;border-right:1px solid var(--bd);display:flex;flex-direction:column;gap:12px}
+.check .ask label{font:700 12px var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--mut)}
+.check input{width:100%;padding:13px 14px;border-radius:10px;border:1px solid var(--bd);background:var(--bg2);color:var(--fg);font:700 22px var(--mono);letter-spacing:.12em;text-transform:uppercase}
+.check .out{padding:26px;min-height:260px}
+.res{display:grid;grid-template-columns:28px minmax(0,1fr);gap:6px 12px;align-items:start;margin:0 0 14px}
+.res i{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font:800 14px var(--body);font-style:normal}
+.res i.ok{background:var(--lime);color:var(--ink)}.res i.no{background:var(--red);color:var(--ink)}.res i.q{background:var(--bd);color:var(--fg)}
+.res b{font-size:16px}.res span{grid-column:2;color:#b3c2b7;font-size:14px;line-height:1.45}
+.kv{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 16px;font-size:14px;margin-top:16px;padding-top:16px;border-top:1px solid var(--bd)}.kv dt{color:var(--mut)}.kv dd{margin:0}
+.recent{display:flex;gap:8px;flex-wrap:wrap}.recent button{font:700 13px var(--mono);padding:7px 10px;border-radius:8px;border:1px solid var(--bd);background:var(--bg2);color:var(--fg);cursor:pointer}.recent button:hover{border-color:var(--lime)}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.two .card{padding:26px}.two h3{font:800 26px var(--display);text-transform:uppercase;margin:0 0 10px}.two li{color:#b3c2b7;font-size:16px;line-height:1.5;margin:0 0 8px}.two ul{margin:0;padding-left:20px}
+pre.cmd{background:var(--bg2);border:1px solid var(--bd);border-radius:10px;padding:14px 16px;overflow-x:auto;font:14px var(--mono);color:var(--fg);margin:10px 0 0}
+@media(max-width:900px){.steps4{grid-template-columns:repeat(2,minmax(0,1fr))}.st:nth-child(2){border-right:0}.st:nth-child(-n+2){border-bottom:1px solid var(--bd)}.check,.two{grid-template-columns:minmax(0,1fr)}.check .ask{border-right:0;border-bottom:1px solid var(--bd)}}
+@media(max-width:520px){.steps4{grid-template-columns:minmax(0,1fr)}.st{border-right:0;border-bottom:1px solid var(--bd)}.st:last-child{border-bottom:0}}
+"""
+body = r"""
+<div class="head"><div><h1>Don't trust us. <em>Check.</em></h1><p class="lede">Every multiplayer match is locked to a secret number before it starts and can be replayed click for click after it ends. If the server changed the map, the luck or the result, the replay would not match.</p></div></div>
+<div class="steps4">
+ <div class="st"><div class="n">1</div><h3>The lock</h3><p>When a lobby opens, the server picks a secret seed and shows everyone its fingerprint (a SHA-256 hash). You can see it in the lobby as the fairness lock.</p></div>
+ <div class="st"><div class="n">2</div><h3>Your part</h3><p>Each player's browser adds a random seed of its own. The match seed is the hash of the server's secret plus every player's seed, so no one side can choose it.</p></div>
+ <div class="st"><div class="n">3</div><h3>The match</h3><p>That one seed picks the map and drives every random roll in the match: where AI nations start, how borders spread, where ships sail. The server logs each player's commands.</p></div>
+ <div class="st"><div class="n">4</div><h3>The reveal</h3><p>At the end the server publishes its secret and the full command log. Anyone can check the secret against the lock and replay the match to the same result.</p></div>
+</div>
+<div class="sec" style="margin-top:0"><h2>Check a match</h2><span class="mut" style="font-size:14px">The match code is on the end screen of every multiplayer game.</span></div>
+<section class="card check" aria-label="Check a match">
+ <form class="ask" id="f"><label for="code">Match code</label><input id="code" maxlength="8" autocomplete="off" spellcheck="false" placeholder="AB12C"><button class="btn pri" type="submit">Check this match</button>
+  <p class="mut" style="margin:6px 0 0;font-size:13px">Recent matches on this server</p><div class="recent" id="recent"><span class="mut" style="font-size:13px">Looking…</span></div></form>
+ <div class="out" id="out"><p class="mut" style="margin:0;font-size:16px;line-height:1.5">Enter a code to see the lock, the revealed secret, and whether they match. The check runs in your browser, not on our server.</p></div>
+</section>
+<div class="two">
+ <section class="card"><h3>Replay it yourself</h3><p class="mut" style="margin:0;font-size:16px;line-height:1.5">The seed check above runs here in your browser. The full replay needs the game's rules, so it runs from the project's code: this command re-runs the whole match from its record and compares the final map, armies and gold.</p><pre class="cmd" id="cmd">node tools/verify.js https://YOUR-SERVER/api/match/CODE</pre></section>
+ <section class="card"><h3>What this does not cover</h3><ul><li>Single-player matches run in your own browser and are not recorded.</li><li>The record proves the server followed the rules. It does not stop players teaming up outside the game.</li><li>Records are kept for the newest 200 matches and are lost when the server restarts.</li><li>No real money is involved in any match.</li></ul></section>
+</div>
+"""
+script = r"""
+const SERVER=(function(){let s='';try{s=localStorage.getItem('mf_server')||''}catch(_){}return(s||window.MF_SERVER||'').replace(/\/$/,'')})();
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+async function sha256(t){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t));return Array.from(new Uint8Array(b),x=>x.toString(16).padStart(2,'0')).join('')}
+const row=(st,title,txt)=>'<div class="res"><i class="'+st+'">'+(st==='ok'?'✓':st==='no'?'✕':'…')+'</i><b>'+title+'</b><span>'+txt+'</span></div>';
+const MAPS=['the-narrows','frostbite-pass','ember-flats','coral-bay','thornwall','dustbowl','icecap','bridgelands','the-pit','stormbreak','iron-ridge','whiteout','shattered-coast','greenfield','ashlands','twin-peaks','the-crossing','frostline','the-reach','highlands','lake-country','pangaea','the-archipelago','tundra','continent','rift-valley'];
+async function check(code){
+ const out=$('#out');code=String(code||'').replace(/[^A-Za-z0-9]/g,'').toUpperCase().slice(0,8);if(!code){out.innerHTML='<p class="mut" style="margin:0">Type a match code first.</p>';return}
+ $('#code').value=code;$('#cmd').textContent='node tools/verify.js '+(SERVER||location.origin)+'/api/match/'+code;
+ out.innerHTML='<p class="mut" style="margin:0">Fetching the record…</p>';
+ let r;try{const res=await fetch(SERVER+'/api/match/'+encodeURIComponent(code));r=await res.json();if(!res.ok){out.innerHTML=row('q','No record found',esc(r.error||'This server has no match with that code.'));return}}
+ catch(e){out.innerHTML=row('q','The match server is not reachable from this page','This page needs the multiplayer server to look up a match.');return}
+ if(r.live){out.innerHTML=row('q','This match is still being played','Its lock is <code>'+esc(r.commit)+'</code>. The secret is published when the match ends; come back then.');return}
+ const h=await sha256(r.serverSeed),seed=await sha256(r.serverSeed+':'+r.clientSeeds.join(',')),map=MAPS[parseInt(seed.slice(0,8),16)%MAPS.length];
+ const ok1=h===r.commit,ok2=map===r.map,mins=Math.floor(r.ticks/600),secs=Math.floor(r.ticks/10)%60;
+ out.innerHTML=row(ok1?'ok':'no',ok1?'The revealed secret matches the lock':'The secret does NOT match the lock',ok1?'The server could not have swapped its seed after seeing who joined.':'The seed published after the match is not the one committed before it. This match cannot be trusted.')+
+  row(ok2?'ok':'no',ok2?'The map is the one the seed picks':'The map is NOT the one the seed picks','Seed plus player seeds gives map “'+esc(map)+'”; the match was played on “'+esc(r.map)+'”.')+
+  row('q','Full replay','Run the command below to replay all '+r.cmds.length+' recorded commands and compare the final state.')+
+  '<dl class="kv"><dt>Lock (shown before the match)</dt><dd><code>'+esc(r.commit)+'</code></dd><dt>Secret (revealed after)</dt><dd><code>'+esc(r.serverSeed)+'</code></dd><dt>Player seeds</dt><dd><code>'+r.clientSeeds.map(esc).join(', ')+'</code></dd><dt>Players</dt><dd>'+r.names.map(esc).join(', ')+'</dd><dt>Length</dt><dd>'+mins+':'+String(secs).padStart(2,'0')+' · '+r.cmds.length+' commands</dd><dt>Final state</dt><dd><code>'+esc(r.hash)+'</code></dd><dt>Result</dt><dd>'+r.results.slice(0,4).map((p,k)=>(k+1)+'. '+esc(p.name)+' '+(p.share*100).toFixed(1)+'%').join(' · ')+'</dd></dl>';
+}
+$('#f').addEventListener('submit',e=>{e.preventDefault();check($('#code').value)});
+(async()=>{const box=$('#recent');try{const L=await fetch(SERVER+'/api/matches').then(r=>r.json());box.innerHTML=L.length?L.slice(0,8).map(m=>'<button type="button" data-c="'+esc(m.code)+'">'+esc(m.code)+'</button>').join(''):'<span class="mut" style="font-size:13px">None yet. Finish a multiplayer match and it will show here.</span>'}catch(_){box.innerHTML='<span class="mut" style="font-size:13px">The match server is not reachable from this page.</span>'}})();
+$('#recent').addEventListener('click',e=>{const b=e.target.closest('button');if(b)check(b.dataset.c)});
+{const m=new URLSearchParams(location.search).get('match');if(m)check(m)}
+"""
+page('moneyfront-fair.html', 'Provably fair', '', body, script, css)
+print('fair ok')
