@@ -57,7 +57,7 @@ sel('diff','mf_diff','medium');sel('lim','mf_limit','0');sel('brk','mf_break','0
 const tog=(id,key,d)=>{const el=$('#'+id);el.checked=get(key,d)==='1';el.addEventListener('change',()=>set(key,el.checked?'1':'0'))};
 tog('grey','mf_grey','1');tog('confirm','mf_confirm','0');tog('sfx','mf_sfx','1');tog('motion','mf_motion','0');
 """
-page('moneyfront-settings.html', 'Moneyfront Settings', '', sbody, sscript, scss)
+page('solana-front-settings.html', 'Solana Front Settings', '', sbody, sscript, scss)
 
 # ---------------- Admin ----------------
 acss = r"""
@@ -100,5 +100,5 @@ abody = r"""
  <tr><td class="mut">10:15</td><td>Creator payout</td><td>mapsmith</td><td class="r mono neg">−0.84</td><td class="mono mut">7Qaz…Nn3k</td><td><span class="pill ok">Sent</span></td></tr>
 </tbody></table></div>
 """
-page('moneyfront-admin.html', 'Moneyfront Admin', '', abody, '', acss)
+page('solana-front-admin.html', 'Solana Front Admin', '', abody, '', acss)
 print('settings+admin ok')

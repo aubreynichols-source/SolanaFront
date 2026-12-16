@@ -67,5 +67,5 @@ $('#f').addEventListener('submit',e=>{e.preventDefault();check($('#code').value)
 $('#recent').addEventListener('click',e=>{const b=e.target.closest('button');if(b)check(b.dataset.c)});
 {const m=new URLSearchParams(location.search).get('match');if(m)check(m)}
 """
-page('moneyfront-fair.html', 'Provably fair', '', body, script, css)
+page('solana-front-fair.html', 'Provably fair', '', body, script, css)
 print('fair ok')

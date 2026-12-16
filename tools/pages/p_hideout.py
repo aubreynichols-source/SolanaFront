@@ -677,5 +677,5 @@ return{state(){pull();camera();if(RM.matches)render();kick()},walkTo(k){if(ST[k]
 if(matchMedia('(pointer: coarse)').matches)$('#denHint').textContent='Tap where you want to go. Tap a station to walk over, then tap it again to use it.';
 all();tick();setInterval(tick,30000);setInterval(()=>{farmTick();if(+$('#crb').textContent.replace(/\D/g,'')!==crGet())refreshBal()},1000);addEventListener('storage',e=>{if(e.key==='mf_cr'||e.key==='mf_farm')all()});
 """
-page('moneyfront-hideout.html', 'The Hideout', 'Hideout', body, script, css)
+page('solana-front-hideout.html', 'The Hideout', 'Hideout', body, script, css)
 print('hideout ok')

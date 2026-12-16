@@ -452,7 +452,7 @@ $('#wl').addEventListener('input',e=>{$('#wlv').textContent=e.target.value});$('
 (function(){let ok=false;try{const cur=localStorage.getItem('mf_map_cur');if(cur&&libLoad().some(m=>m.id===cur)){openMap(cur);ok=true}else{const d=localStorage.getItem('mf_map_draft');if(d){unpack(d);ok=true;say('Loaded your last draft.')}}}catch(_){}
  if(!ok){generate('continent');hist=[];dirtyMap=false}renderPins();runChecks()})();
 """
-page('moneyfront-create.html', 'Moneyfront Map Maker', 'Create', cbody, cscript, ccss)
+page('solana-front-create.html', 'Solana Front Map Maker', 'Create', cbody, cscript, ccss)
 
 # ---------------- Creator dashboard ----------------
 dcss = r"""
@@ -497,5 +497,5 @@ for(const m of L){const tr=document.createElement('tr');const td=(txt,cls)=>{con
 function est(){const a=+$('#e1').value,b=+$('#e2').value,c=+$('#e3').value/100;$('#e1v').textContent=a;$('#e2v').textContent=b;$('#e3v').textContent=c.toFixed(2)+' SOL';const m=a*30*b*c*.025;$('#eout').innerHTML=(m>=10?m.toFixed(0):m.toFixed(2))+' <small>SOL a month</small>'}
 ['e1','e2','e3'].forEach(id=>$('#'+id).addEventListener('input',est));est();
 """
-page('moneyfront-creator.html', 'Moneyfront Creator Dashboard', 'Create', dbody, dscript, dcss)
+page('solana-front-creator.html', 'Solana Front Creator Dashboard', 'Create', dbody, dscript, dcss)
 print('create+creator ok')

@@ -45,7 +45,7 @@ function report(err, extra = {}) {
     release: process.env.NF_DEPLOYMENT_SHA || process.env.RELEASE || undefined, tags: { where: item.where },
     exception: { values: [{ type: e.name || 'Error', value: item.msg, stacktrace: undefined }] }, extra: { stack: item.stack, ...extra } };
   const body = JSON.stringify({ event_id: id, sent_at: new Date().toISOString(), dsn: sentry.dsn }) + '\n' + JSON.stringify({ type: 'event' }) + '\n' + JSON.stringify(event);
-  fetch(sentry.url, { method: 'POST', headers: { 'Content-Type': 'application/x-sentry-envelope', 'X-Sentry-Auth': 'Sentry sentry_version=7, sentry_client=moneyfront/1, sentry_key=' + sentry.key }, body })
+  fetch(sentry.url, { method: 'POST', headers: { 'Content-Type': 'application/x-sentry-envelope', 'X-Sentry-Auth': 'Sentry sentry_version=7, sentry_client=solana-front/1, sentry_key=' + sentry.key }, body })
     .catch(() => {});
 }
 const recentErrors = () => recent.slice(-20);

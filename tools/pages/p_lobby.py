@@ -65,13 +65,13 @@ body = r"""
 script = MINIMAP_JS + r"""
 const M=[
  {n:'Iron Delta',s:'Large',b:.5,seats:18,max:25,t:120,cr:'atlas.sol',seed:11},
- {n:'Coral Bay',s:'Small',b:0,seats:9,max:25,t:35,cr:'Moneyfront',seed:3},
- {n:'Shattered Coast',s:'Medium',b:.1,seats:21,max:25,t:64,cr:'Moneyfront',seed:7},
+ {n:'Coral Bay',s:'Small',b:0,seats:9,max:25,t:35,cr:'Solana Front',seed:3},
+ {n:'Shattered Coast',s:'Medium',b:.1,seats:21,max:25,t:64,cr:'Solana Front',seed:7},
  {n:'Whiteout',s:'Medium',b:1,seats:6,max:25,t:410,cr:'frostbyte',seed:19},
- {n:'Lake Country',s:'Small',b:.1,seats:24,max:25,t:12,cr:'Moneyfront',seed:5},
- {n:'Continent',s:'Large',b:5,seats:4,max:25,t:900,cr:'Moneyfront',seed:23},
+ {n:'Lake Country',s:'Small',b:.1,seats:24,max:25,t:12,cr:'Solana Front',seed:5},
+ {n:'Continent',s:'Large',b:5,seats:4,max:25,t:900,cr:'Solana Front',seed:23},
  {n:'Thornwall',s:'Medium',b:.5,seats:13,max:25,t:240,cr:'kael.sol',seed:29},
- {n:'The Crossing',s:'Small',b:0,seats:15,max:25,t:80,cr:'Moneyfront',seed:31},
+ {n:'The Crossing',s:'Small',b:0,seats:15,max:25,t:80,cr:'Solana Front',seed:31},
  {n:'Twin Seas',s:'Large',b:1,seats:11,max:25,t:520,cr:'mapsmith',seed:37},
 ];
 const start=performance.now();let fb='all',fs='all';
@@ -90,5 +90,5 @@ minimap($('#featMap'),11,8);render();
 setInterval(()=>{$$('[data-clock]').forEach(e=>e.textContent=clock(left(M[+e.dataset.clock])));$('#featClock').textContent=clock(left(M[0]))},1000);
 """
 
-page('moneyfront-lobby.html', 'Moneyfront Lobby', 'Lobby', body, script, css)
+page('solana-front-lobby.html', 'Solana Front Lobby', 'Lobby', body, script, css)
 print('lobby ok')

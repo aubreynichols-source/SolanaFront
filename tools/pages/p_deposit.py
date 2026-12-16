@@ -43,7 +43,7 @@ body = r"""
 <div class="dep">
  <p class="eyebrow" style="text-align:center">Deposit · <span id="net">Devnet test SOL</span></p>
  <h1>Fund your <em>war chest</em></h1>
- <p class="lede">Send SOL from your own wallet to your Moneyfront balance. Your wallet shows the exact amount before anything moves.</p>
+ <p class="lede">Send SOL from your own wallet to your Solana Front balance. Your wallet shows the exact amount before anything moves.</p>
  <section class="card box" aria-label="Deposit">
   <div class="amt"><label class="lbl" for="amount">Amount</label>
    <div class="in"><input id="amount" inputmode="decimal" autocomplete="off" value="0.5" aria-describedby="err"><span class="unit">SOL</span></div>
@@ -57,10 +57,10 @@ body = r"""
     <button class="wb" data-w="backpack" type="button"><i style="background:#e33e3f">B</i>Backpack<small data-t="backpack">…</small></button>
    </div>
    <div class="who" id="on" hidden><span class="dot"></span><code id="addr"></code><span class="wbal" id="wbal">…</span><button id="chg" type="button">Change</button></div></div>
-  <div class="sum"><div><span>Network fee</span><b>≈ 0.000005 SOL</b></div><div><span>Moneyfront fee</span><b>0</b></div><div class="tot"><span>Added to your balance</span><b id="get">0.5 SOL</b></div></div>
+  <div class="sum"><div><span>Network fee</span><b>≈ 0.000005 SOL</b></div><div><span>Solana Front fee</span><b>0</b></div><div class="tot"><span>Added to your balance</span><b id="get">0.5 SOL</b></div></div>
   <div class="cta"><button class="btn pri go" id="go" type="button" disabled>Choose a wallet</button>
    <div class="status" id="status" role="status" aria-live="polite"></div>
-   <p class="lock" id="lock" hidden>Deposits switch on when the Moneyfront treasury address is set. Nothing can be sent yet.</p></div>
+   <p class="lock" id="lock" hidden>Deposits switch on when the Solana Front treasury address is set. Nothing can be sent yet.</p></div>
  </section>
  <div class="below">
   <section class="card"><p class="lbl">Recent deposits</p><ul class="hist" id="hist"><li class="mut">None yet</li></ul></section>
@@ -131,6 +131,6 @@ if(!W3)status('The Solana library didn’t load. Check your connection and reloa
 tags();setTimeout(tags,700);update();
 try{dispatchEvent(new CustomEvent('wallet-standard:app-ready',{detail:{register:reg}}))}catch(_){}
 """
-page('moneyfront-deposit.html', 'Moneyfront Deposit', 'Profile', body, script, css,
+page('solana-front-deposit.html', 'Solana Front Deposit', 'Profile', body, script, css,
      pre='<script src="https://unpkg.com/@solana/web3.js@1.95.3/lib/index.iife.min.js" integrity="sha384-xo1g+ODR6i1cxIVZeALc/apXFHeaJHO1j1whMO3dhtdBChWeaihnDs7UnXs9ch78" crossorigin="anonymous"></script>')
 print('deposit ok')

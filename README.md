@@ -1,4 +1,4 @@
-# MoneyFront
+# Solana Front
 
 A browser territory-conquest strategy game (inspired by OpenFront.io) with SOL buy-ins, a cosmetics shop (the Hideout), and a real-world map maker.
 
@@ -75,7 +75,7 @@ node tools/build-steam.js https://your-multiplayer-server   # writes dist-steam/
 cd steam && npm install && npm start                         # opens it as a desktop app (Electron)
 ```
 
-`cd steam && npm run dist` then builds `steam/release/win-unpacked/`, the folder (with `Moneyfront.exe`) that gets uploaded to Steam.
+`cd steam && npm run dist` then builds `steam/release/win-unpacked/`, the folder (with `Frontline.exe`) that gets uploaded to Steam.
 
 Tested on Linux: the wrapper runs from source and as a packaged build, and loads the home page, a match and the hideout with no SOL anywhere.
 The Windows build has to be made on a Windows PC; the `.exe` has not been run yet. It is not wired to Steamworks (needs a Steam app id).
@@ -112,7 +112,7 @@ The site pages (everything except `game.html`, `index.html`, `login.html` and `m
 
 ```bash
 cd tools/pages
-python3 p_hideout.py      # writes build/moneyfront-hideout.html
+python3 p_hideout.py      # writes build/solana-front-hideout.html
 ```
 
 Copy the result to `public/<name>.html`. `skins.js` (cosmetics catalogue, prices, ownership, season pass) is shared by the Hideout page and the game; if you change it, paste the same code into `public/game.html` too.

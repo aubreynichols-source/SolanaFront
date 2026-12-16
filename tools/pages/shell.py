@@ -1,10 +1,10 @@
-# Shared shell for Moneyfront site pages. Each page is self-contained HTML (artifact-safe).
+# Shared shell for Solana Front site pages. Each page is self-contained HTML (artifact-safe).
 OUT = '/mnt/user-data/outputs/'
 
 NAV = [('Lobby', '/lobby'), ('Leaderboard', '/leaderboard'), ('Create', '/create'), ('Hideout', '/hideout'), ('Armory', '/armory'), ('Profile', '/profile')]
 
 CSS = r"""
-/* Moneyfront site system: dark field, lime signal colour, condensed display type. */
+/* Solana Front site system: dark field, lime signal colour, condensed display type. */
 :root{--bg:#0b1724;--bg2:#0e1d2e;--card:#11243a;--card2:#162c46;--bd:#23405e;--fg:#eef1e8;--mut:#93a7bb;--lime:#b9f55c;--ink:#07110d;--gold:#ffd34d;--red:#ff8a7a;--sea:#5fb3e8;--violet:#b49cff;
  --display:'Barlow Condensed',system-ui,sans-serif;--body:'DM Sans',system-ui,sans-serif;--mono:'JetBrains Mono',ui-monospace,Menlo,monospace;color-scheme:dark}
 *{box-sizing:border-box}[hidden]{display:none!important}
@@ -110,18 +110,18 @@ def page(fname, title, active, body, script='', css='', pre=''):
 <style>{CSS}{css}</style><script src="/ops.js" defer></script></head>
 <body>
 <header class="top"><div class="top-in">
-<a class="logo" href="/"><i>M</i><b>MONEYFRONT</b></a>
+<a class="logo" href="/"><i style="font-size:15px;letter-spacing:0;flex-shrink:0">SF</i><b>SOLANA FRONT</b></a>
 <nav class="nav" aria-label="Main">{nav}</nav>
-<a class="bal" href="/profile" title="Your Moneyfront balance">0.00 SOL</a>
+<a class="bal" href="/profile" title="Your Solana Front balance">0.00 SOL</a>
 </div></header>
 <main>{body}</main>
-<footer class="foot"><div class="foot-in"><div><a href="/terms">Terms</a><a href="/terms#fair">Fair play</a><a href="/terms#faq">FAQ</a><a href="/math">Game math</a><a href="/fair">Provably fair</a><a href="/settings">Settings</a></div><div>Moneyfront prototype · devnet only · not yet accepting real funds</div></div></footer>
+<footer class="foot"><div class="foot-in"><div><a href="/terms">Terms</a><a href="/terms#fair">Fair play</a><a href="/terms#faq">FAQ</a><a href="/math">Game math</a><a href="/fair">Provably fair</a><a href="/settings">Settings</a></div><div>Solana Front prototype · devnet only · not yet accepting real funds</div></div></footer>
 <script src="/config.js"></script>
 {pre}
 <script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 // Steam edition: no SOL, no wallet pages. Only the game, the map maker and the hideout.
-if(window.MF_EDITION==='steam'){{document.documentElement.classList.add('steam');$$('.nav a').forEach(a=>{{if(!['/lobby','/create','/hideout','/armory'].includes(a.getAttribute('href')))a.remove();else if(a.getAttribute('href')==='/lobby')a.setAttribute('href','/game?mp')}});const b=$('.bal');if(b)b.remove();const f=$('.foot-in');if(f)f.innerHTML='<div><a href="/math">Game math</a><a href="/fair">Provably fair</a></div><div>Moneyfront</div>'}}
+if(window.MF_EDITION==='steam'){{document.documentElement.classList.add('steam');$$('.nav a').forEach(a=>{{if(!['/lobby','/create','/hideout','/armory'].includes(a.getAttribute('href')))a.remove();else if(a.getAttribute('href')==='/lobby')a.setAttribute('href','/game?mp')}});const b=$('.bal');if(b)b.remove();const f=$('.foot-in');if(f)f.innerHTML='<div><a href="/math">Game math</a><a href="/fair">Provably fair</a></div><div>Solana Front</div>'}}
 const fmt=n=>n>=1e6?(n/1e6).toFixed(1)+'M':n>=1e3?(n/1e3).toFixed(n>=1e4?0:1)+'k':String(Math.round(n));
 const sol=n=>(Math.round(n*1000)/1000).toLocaleString('en',{{minimumFractionDigits:2,maximumFractionDigits:3}})+' SOL';
 try{{const b=parseFloat(localStorage.getItem('mf_bal'));if(b>=0)document.querySelector('.bal').textContent=sol(b)}}catch(_){{}}

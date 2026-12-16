@@ -1,7 +1,7 @@
 # Render blueprint: one web service that serves the site and runs multiplayer (WebSockets).
 services:
   - type: web
-    name: moneyfront
+    name: solana-front
     runtime: node
     plan: starter   # a persistent disk needs a paid plan; on free, remove the disk block and accounts reset on every deploy
     buildCommand: npm ci --omit=dev

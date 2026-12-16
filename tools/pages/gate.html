@@ -20,7 +20,7 @@
  var root=document.documentElement;root.classList.add('mf-locked');
  function show(){
   var d=document.createElement('div');d.id='mfGate';
-  d.innerHTML='<form autocomplete="off"><div class="mk">M</div><h1>MONEYFRONT</h1><p>Private preview. Enter the PIN to continue.</p><input type="password" inputmode="numeric" maxlength="12" aria-label="PIN" autofocus><button type="submit">Enter</button><div class="err" role="alert"></div></form>';
+  d.innerHTML='<form autocomplete="off"><div class="mk">SF</div><h1>SOLANA FRONT</h1><p>Private preview. Enter the PIN to continue.</p><input type="password" inputmode="numeric" maxlength="12" aria-label="PIN" autofocus><button type="submit">Enter</button><div class="err" role="alert"></div></form>';
   document.body.appendChild(d);var f=d.querySelector('form'),i=d.querySelector('input'),er=d.querySelector('.err');i.focus();
   f.addEventListener('submit',function(e){e.preventDefault();
    if(i.value===PIN){try{localStorage.setItem(KEY,'ok')}catch(_){}d.remove();root.classList.remove('mf-locked');window.dispatchEvent(new Event('resize'))}

@@ -5,7 +5,7 @@
 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Moneyfront</title>
+<title>Solana Front</title>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Space+Mono:wght@400;700&family=Big+Shoulders+Display:wght@700;800;900&family=IBM+Plex+Mono:wght@400;500;600&family=Barlow+Condensed:wght@600;700&family=DM+Sans:wght@400;500;700&display=swap">
 <style>
@@ -306,7 +306,7 @@ body:has(#pm:not(.out)) .upg{opacity:0;pointer-events:none}
 <div id="alerts" aria-live="polite" aria-label="Alerts about your territory"></div>
 <div class="hud-top" id="hudTop">
 <div class="hud-left">
-<a class="logo" href="/" title="Home" style="text-decoration:none">M</a>
+<a class="logo" href="/" title="Home" style="text-decoration:none;font-size:14px;letter-spacing:0">SF</a>
 <span class="hud-map" id="mapName"></span><span class="hud-timer" id="clock">5:00</span>
 <span class="hud-land" title="Progress toward the win bar"><span id="sh" class="hud-bar-fill"></span></span><button id="stake" class="hud-btn" type="button" title="Stakes preview: how SOL buy-ins and bounties will work. No SOL moves." hidden></button><span class="hud-me" id="me"></span>
 </div>
@@ -351,7 +351,7 @@ body:has(#pm:not(.out)) .upg{opacity:0;pointer-events:none}
 
 <script src="/config.js"></script>
 <script>
-// ===== Moneyfront engine: tile-based fluid territory =====
+// ===== Solana Front engine: tile-based fluid territory =====
 const MAPS=[
  {id:'the-narrows',name:'The Narrows',size:'small',npcs:15,w:720,h:450,regions:80,seed:1373158607,style:'reach',wt:0.36},
  {id:'frostbite-pass',name:'Frostbite Pass',size:'small',npcs:15,w:720,h:450,regions:80,seed:239081664,style:'snow',wt:0.34},
@@ -1791,13 +1791,13 @@ function end(leader){try{if(!g.watch)window.MF&&MF.track&&MF.track('finish')}cat
 function shareCard(){
  const d=window.__endData;if(!d)return;const c=document.createElement('canvas');c.width=1200;c.height=630;const x=c.getContext('2d');
  x.fillStyle='#0b1724';x.fillRect(0,0,1200,630);
- x.fillStyle='#b9f55c';x.fillRect(60,56,64,64);x.fillStyle='#07110d';x.font='800 50px Barlow Condensed,Arial Narrow,sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText('M',92,90);
- x.textAlign='left';x.fillStyle='#fff';x.font='800 40px Barlow Condensed,Arial Narrow,sans-serif';x.fillText('MONEYFRONT',144,90);
+ x.fillStyle='#b9f55c';x.fillRect(60,56,64,64);x.fillStyle='#07110d';x.font='800 50px Barlow Condensed,Arial Narrow,sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText('SF',92,90);
+ x.textAlign='left';x.fillStyle='#fff';x.font='800 40px Barlow Condensed,Arial Narrow,sans-serif';x.fillText('SOLANA FRONT',144,90);
  x.fillStyle='#b9f55c';x.font='800 58px Barlow Condensed,Arial Narrow,sans-serif';let t=d.title;while(x.measureText(t).width>1080&&t.length>10)t=t.slice(0,-2);x.fillText(t,60,196);
  x.fillStyle='rgba(255,255,255,.75)';x.font='500 26px DM Sans,Arial,sans-serif';x.fillText(d.map+', '+d.time+', finished #'+d.rank+' of '+d.of,60,250);
  d.stats.forEach(([a,b],k)=>{const cx2=60+(k%3)*366,cy=300+Math.floor(k/3)*110;x.fillStyle='rgba(255,255,255,.06)';x.beginPath();x.roundRect(cx2,cy,346,94,8);x.fill();x.fillStyle='#b9f55c';x.font='800 44px Barlow Condensed,Arial Narrow,sans-serif';x.fillText(String(b),cx2+20,cy+38);x.fillStyle='rgba(255,255,255,.75)';x.font='500 20px DM Sans,Arial,sans-serif';x.fillText(a,cx2+20,cy+74)});
  x.strokeStyle='#b9f55c';x.lineWidth=4;x.lineJoin='round';x.beginPath();d.hist.forEach((v,k)=>{const px=60+k/(d.hist.length-1)*1080,py=600-v/d.hm*60;k?x.lineTo(px,py):x.moveTo(px,py)});x.stroke();
- c.toBlob(b=>{if(!b)return;const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='moneyfront-result.png';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000)},'image/png');
+ c.toBlob(b=>{if(!b)return;const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='solana-front-result.png';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000)},'image/png');
 }
 
 // ---- Nation menu: alliances and gifts ----
@@ -1851,7 +1851,7 @@ $('#nmenu').addEventListener('click',e=>{
 });
 addEventListener('keydown',e=>{if(e.key==='Escape')closeMenu()});
 
-// ---- Moneyfront cosmetics: catalog + drawing helpers (shared by the Hideout page and the game) ----
+// ---- Solana Front cosmetics: catalog + drawing helpers (shared by the Hideout page and the game) ----
 const SKINS={
  territory:[
   {id:'classic',name:'Classic',price:0,tier:'Standard',desc:'Solid nation colour.'},
@@ -2338,7 +2338,7 @@ function samEase(m,f){const q=Math.max(0,Math.min(1,(f-(m.cut-.3))/.3));return q
 function fpvBox(x,y,bs,col){cx.strokeStyle=col;cx.lineWidth=2;const x0=x-bs,y0=y-bs*.6,w=bs*2,h=bs*1.2,c=bs*.35;cx.beginPath();cx.moveTo(x0,y0+c);cx.lineTo(x0,y0);cx.lineTo(x0+c,y0);cx.moveTo(x0+w-c,y0);cx.lineTo(x0+w,y0);cx.lineTo(x0+w,y0+c);cx.moveTo(x0+w,y0+h-c);cx.lineTo(x0+w,y0+h);cx.lineTo(x0+w-c,y0+h);cx.moveTo(x0+c,y0+h);cx.lineTo(x0,y0+h);cx.lineTo(x0,y0+h-c);cx.stroke()}
 // the recording itself: lens darkening, scan lines, sensor noise, and the stamp in the corner
 function fpvLens(now,title){
- const vw=innerWidth,vh=innerHeight;if(vw<600)title=title.replace('MONEYFRONT AIR · ','');  // phones: keep the corner labels from running into each other
+ const vw=innerWidth,vh=innerHeight;if(vw<600)title=title.replace('SOLANA FRONT AIR · ','');  // phones: keep the corner labels from running into each other
  cx.fillStyle='rgba(18,34,28,.16)';cx.fillRect(0,0,vw,vh);
  {const vg=cx.createRadialGradient(vw/2,vh/2,Math.min(vw,vh)*.28,vw/2,vh/2,Math.hypot(vw,vh)*.56);vg.addColorStop(0,'rgba(0,0,0,0)');vg.addColorStop(.7,'rgba(0,0,0,.34)');vg.addColorStop(1,'rgba(0,0,0,.92)');cx.fillStyle=vg;cx.fillRect(0,0,vw,vh)}
  cx.fillStyle='rgba(0,0,0,.09)';for(let y=(now/40)%4;y<vh;y+=4)cx.fillRect(0,y,vw,1);
@@ -2436,7 +2436,7 @@ function drawFpv(now){
  let tq=null;
  fpvScene(now,{x:FPV.x,y:FPV.y,z:FPV.cz,h:FPV.h,pitch:Math.atan((hy-vh/2)/Fx),roll:rollNow,ring,skip:d},proj=>{
   if(live&&!FPV.dv){tq=proj(FPV.tx,FPV.ty);if(tq.s){const bs=Math.max(16,Math.min(90,tq.s*DRONE_R*1.4)),p=.5+.5*Math.sin(now/170);fpvBox(tq.x,tq.y,bs,'rgba(255,80,60,'+(.75+.25*p)+')')}}});
- const L=fpvLens(now,'MONEYFRONT AIR · DRONE CAM'),{txt,mono,lh,pad}=L;
+ const L=fpvLens(now,'SOLANA FRONT AIR · DRONE CAM'),{txt,mono,lh,pad}=L;
  if(!FPV.lost){
   fpvCompass(L,FPV.h,live&&!FPV.dv?Math.atan2(FPV.ty-FPV.y,FPV.tx-FPV.x):null);
   fpvReticle(L);
@@ -2472,7 +2472,7 @@ function drawMissileCam(now){
  const left=(1-f)*dist,pul=.5+.5*Math.sin(now/150);let tq=null;
  fpvScene(now,{x:p[0],y:p[1],z:p[2],h,pitch,roll,ring:{x:m.x1,y:m.y1,r:MISSILE_R,a:.5+.4*pul},skip:m},proj=>{
   tq=proj(m.x1,m.y1);if(tq.s){const bs=Math.max(18,Math.min(vh*.3,tq.s*MISSILE_R*.9));fpvBox(tq.x,Math.max(-vh,Math.min(vh*1.2,tq.y)),bs,'rgba(255,80,60,'+(.75+.25*pul)+')')}});
- const L=fpvLens(now,'MONEYFRONT AIR · MISSILE CAM'),{txt,mono,lh,pad}=L;
+ const L=fpvLens(now,'SOLANA FRONT AIR · MISSILE CAM'),{txt,mono,lh,pad}=L;
  if(!FPV.lost){
   fpvCompass(L,h,h);fpvReticle(L);
   const by=vh-pad-lh*4.2,spd=Math.round(dist/(m.dur/1000)),ti=Math.max(0,Math.min(H-1,Math.round(m.y1)))*W+Math.max(0,Math.min(W-1,Math.round(m.x1))),ov=owner[ti];
@@ -2519,7 +2519,7 @@ function drawMlrsCam(now){
   C={x:u.x,y:u.y,z:cz,h:FPV.ch,pitch:FPV.cp,roll:Math.sin(now/900)*.004,skip:null}}
  const pul=.5+.5*Math.sin(now/150);
  fpvScene(now,C,proj=>{if(tgt){tq=proj(tgt.x,tgt.y,tgt.z);if(tq.s&&!(sh&&sh.hit))fpvBox(tq.x,tq.y,Math.max(14,Math.min(70,tq.s*5)),'rgba(255,80,60,'+(.75+.25*pul)+')')}});
- const L=fpvLens(now,sh?'MONEYFRONT AIR · MLRS ROCKET CAM':'MONEYFRONT AIR · MLRS CAM'),{txt,mono,lh,pad}=L;
+ const L=fpvLens(now,sh?'SOLANA FRONT AIR · MLRS ROCKET CAM':'SOLANA FRONT AIR · MLRS CAM'),{txt,mono,lh,pad}=L;
  if(sh&&sh.hit){const t=now-sh.hit,a=Math.max(0,1-t/420);if(a>0){cx.fillStyle='rgba(255,255,255,'+a+')';cx.fillRect(0,0,vw,vh)}if(t<520){cx.globalAlpha=.8;for(let k=0;k<3;k++){const nx=(Math.random()*128)|0,ny=(Math.random()*128)|0;for(let y=-ny;y<vh;y+=128)for(let x=-nx;x<vw;x+=128)cx.drawImage(FPV.noise,x,y)}cx.globalAlpha=1}}
  if(!FPV.lost){
   fpvCompass(L,C.h,tgt?Math.atan2(tgt.y-C.y,tgt.x-C.x):null);fpvReticle(L);
@@ -2542,7 +2542,7 @@ function stakeEnd(first){if(!stakeOn())return'';const me=P[0],mine=first&&me.ali
  return'<div style="margin:0 0 10px;padding:10px 12px;border-radius:10px;border:1px solid rgba(185,245,92,.3);background:rgba(185,245,92,.06);text-align:left;font-size:13px;line-height:1.5"><b style="font:800 10px DM Sans,sans-serif;letter-spacing:.1em;color:#07110d;background:#ffd34d;border-radius:4px;padding:2px 6px">STAKES PREVIEW</b><br>Buy-in '+solFmt(STK.buy)+'. '+(first&&me.alive?'You won, so you would take the whole pot: <b style="color:#b9f55c">'+solFmt(mine)+'</b> ('+(net>=0?'+':'−')+Math.abs(net).toFixed(2)+' SOL after your buy-in).':'The winner takes the whole pot, so you would lose your buy-in.')+'<br><span style="color:#9fb0a4">No SOL moved. Paid matches are not live yet.</span></div>'}
 function stakeOpen(){const box=$('#stakeBox'),lock=!g.pick,n=STK.seats;
  const draw=()=>{const b=STK.buy;box.firstElementChild.innerHTML='<h2>Stakes</h2><span class="pv">PREVIEW · NO SOL MOVES</span><p>This shows how paid matches will work. Nothing is charged and nothing is paid out yet.</p><div class="tiers">'+STK.tiers.map(t=>'<button type="button" data-t="'+t+'" class="'+(t===b?'on':'')+'"'+(lock?' disabled':'')+'>'+(t?t+' SOL':'Free')+'</button>').join('')+'</div>'+(lock?'<p>The buy-in is locked once the match starts.</p>':'')+
-  (b?'<table><tr><td>Buy-in</td><td>'+solFmt(b)+'</td></tr><tr><td>Your bounty (92.5%)</td><td>'+solFmt(b*STK.cut)+'</td></tr><tr><td>Fees (5% Moneyfront, 2.5% map creators)</td><td style="color:#9fb0a4">'+(b*(1-STK.cut)).toFixed(3)+' SOL</td></tr><tr><td>Pot with '+n+' players</td><td>'+solFmt(b*STK.cut*n)+'</td></tr></table><p>The winner takes the whole pot, including bounties other survivors still hold. Everyone else gets nothing back. In this practice match the first '+(n-1)+' AI nations stand in for paying players.</p>':'<p>Free match: no buy-in, no bounties.</p>')+'<button type="button" class="cl">Got it</button>'};
+  (b?'<table><tr><td>Buy-in</td><td>'+solFmt(b)+'</td></tr><tr><td>Your bounty (92.5%)</td><td>'+solFmt(b*STK.cut)+'</td></tr><tr><td>Fees (5% Solana Front, 2.5% map creators)</td><td style="color:#9fb0a4">'+(b*(1-STK.cut)).toFixed(3)+' SOL</td></tr><tr><td>Pot with '+n+' players</td><td>'+solFmt(b*STK.cut*n)+'</td></tr></table><p>The winner takes the whole pot, including bounties other survivors still hold. Everyone else gets nothing back. In this practice match the first '+(n-1)+' AI nations stand in for paying players.</p>':'<p>Free match: no buy-in, no bounties.</p>')+'<button type="button" class="cl">Got it</button>'};
  draw();box.style.display='flex';
  box.onclick=e=>{const t=e.target.closest('[data-t]');if(t&&!lock){STK.buy=+t.dataset.t;try{localStorage.setItem('mf_stake_pv',STK.buy)}catch(_){}stakeReset();draw();stakeUi();if(typeof ui==='function')ui();return}if(e.target===box||e.target.closest('.cl'))box.style.display='none'}}
 if(STK.ok){$('#stake').addEventListener('click',stakeOpen);$('#stakeBox').addEventListener('pointerdown',e=>e.stopPropagation())}
@@ -2690,7 +2690,7 @@ function mpBoot(){
  document.getElementById('mpGo').addEventListener('click',()=>MP.sock&&MP.sock.emit('start'));
  document.getElementById('mpLink').addEventListener('focus',e=>e.target.select());
  document.getElementById('mpCopy').addEventListener('click',e=>{const u=mpInvite();
-  if(navigator.share&&matchMedia('(pointer:coarse)').matches){navigator.share({title:'Moneyfront',text:'Join my Moneyfront match',url:u}).catch(()=>{});return}const done=()=>{e.target.textContent='Link copied';setTimeout(()=>e.target.textContent='Copy invite link',1500)};if(navigator.clipboard)navigator.clipboard.writeText(u).then(done,()=>{$('#mpSub').textContent=u});else $('#mpSub').textContent=u});
+  if(navigator.share&&matchMedia('(pointer:coarse)').matches){navigator.share({title:'Solana Front',text:'Join my Solana Front match',url:u}).catch(()=>{});return}const done=()=>{e.target.textContent='Link copied';setTimeout(()=>e.target.textContent='Copy invite link',1500)};if(navigator.clipboard)navigator.clipboard.writeText(u).then(done,()=>{$('#mpSub').textContent=u});else $('#mpSub').textContent=u});
  const s=document.createElement('script');s.src=mpServer()+'/socket.io/socket.io.js';
  s.onerror=()=>{$('#mpSub').textContent='Multiplayer opens soon. Single-player works right now.';$('#mpSt').innerHTML='<a href="/game" style="color:#b9f55c">Play single-player</a>'};
  s.onload=mpConnect;document.head.appendChild(s);
@@ -2700,8 +2700,8 @@ function mpConnect(){
  const sock=MP.sock=io(mpServer()||undefined,{transports:['websocket','polling']});
  const room=new URLSearchParams(location.search).get('room')||'';
  sock.on('reward',R=>{mfApply(R.state);MP.reward=R;showReward(R,MP.lv0!=null?MP.lv0:passLevel())});
- sock.on('connect',async()=>{await mfConnect();sock.emit('join',{room,map:(new URLSearchParams(location.search).get('map')||'').slice(0,40),token:mpToken(),acct:MF_SYNC.token,name:mpName(),col:colorLoad(),skin:SKIN,seed:Array.from(crypto.getRandomValues(new Uint8Array(8)),b=>b.toString(16).padStart(2,'0')).join('')})});
- sock.on('disconnect',()=>{if(g&&!g.over)flash('Connection lost. Reconnecting…');const s=document.getElementById('mpSub');if(s)s.textContent='Connection lost. Reconnecting…'});
+ sock.on('connect',async()=>{const id=sock.id;await Promise.race([mfConnect(),new Promise(r=>setTimeout(r,6000))]);if(sock.id!==id)return;sock.emit('join',{resume:!!(MP.ready&&g&&!g.over),room,map:(new URLSearchParams(location.search).get('map')||'').slice(0,40),token:mpToken(),acct:MF_SYNC.token,name:mpName(),col:colorLoad(),skin:SKIN,seed:Array.from(crypto.getRandomValues(new Uint8Array(8)),b=>b.toString(16).padStart(2,'0')).join('')})});
+ sock.on('disconnect',why=>{const m=why==='io server disconnect'?'Disconnected. This match may be open in another tab. Refresh to rejoin.':'Connection lost. Reconnecting…';if(g&&!g.over)flash(m);const s=document.getElementById('mpSub');if(s)s.textContent=m});
  sock.on('lobby',L=>{MP.code=L.code;document.getElementById('mpL').style.display='flex';
   $('#mpSub').textContent=(L.private?'Private room ':'Public match · room ')+L.code+(L.map?' · map: '+L.map:'')+' · '+L.players.length+' of '+L.max+' players';
   const lk=document.getElementById('mpLink');if(lk){lk.hidden=!L.private;lk.value=mpInvite()}
@@ -2728,7 +2728,7 @@ function mpFull(F){try{window.MF&&MF.track&&MF.track('mp_join')}catch(_){}
  MP.skins=F.P.map((_,cid)=>{const k=F.P[mpSw(cid)].skin;if(!cid||!k)return null;const o={};for(const[c]of SKIN_CATS)o[c]=SKINS[c].some(q=>q.id===k[c])?k[c]:'classic';return o});
  g={t:F.t,over:false,pick:true};
  const st=mpRle(F.terr,new Uint8Array(W*H));let bad=0;for(let i=0;i<st.length;i++)if(st[i]!==terr[i]){bad++;terr[i]=st[i]}
- if(bad)console.warn('Moneyfront: map differed from the server in '+bad+' tiles; using the server copy');
+ if(bad)console.warn('Solana Front: map differed from the server in '+bad+' tiles; using the server copy');
  const so=mpRle(F.owner,new Uint8Array(W*H));
  for(let i=0;i<so.length;i++){const v=so[i];if(v<WATER)setOwner(i,mpSw(v));else if(owner[i]!==v){if(owner[i]<WATER)setOwner(i,v);else owner[i]=v}}
  MP.ready=true;mpSnap(F.snap);fullPaint=true;dirty=true;
@@ -2830,7 +2830,7 @@ function playMenu(){
  const pm=document.createElement('div');pm.id='pm';pm.setAttribute('role','dialog');pm.setAttribute('aria-label','Play');
  const col=playerColor(),esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  const trail=(itemOf('trail',SKIN.trail)||{}).name||'Classic',terr=(itemOf('territory',SKIN.territory)||{}).name||'Classic';
- pm.innerHTML='<div class="pm-card"><div class="pm-logo"><i>M</i><b>MONEYFRONT</b></div>'+
+ pm.innerHTML='<div class="pm-card"><div class="pm-logo"><i style="font-size:15px;letter-spacing:0;flex-shrink:0">SF</i><b>SOLANA FRONT</b></div>'+
   '<div class="pm-name"><input id="pmName" maxlength="16" autocomplete="off" aria-label="Your name"><a href="/armory" title="Your colour. Change it in the Armory." aria-label="Change your colour in the Hideout" style="background:'+esc(col)+'"></a></div>'+
   '<button type="button" class="pm-b go" id="pmSolo"><strong>Play solo</strong><span>You against the AI nations on '+esc(curMap.name)+'</span></button>'+
   '<a class="pm-b" id="pmQuick" href="/game?mp"><strong>Quick match</strong><span id="pmLive">Join the open multiplayer lobby</span></a>'+

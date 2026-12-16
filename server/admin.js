@@ -84,11 +84,11 @@ function makeAdmin(ctx) {
     if (b.until && b.until < Date.now()) return null;
     return b;
   }
-  const banText = b => 'You are banned from Moneyfront' + (b.until ? ' until ' + new Date(b.until).toISOString().slice(0, 16).replace('T', ' ') + ' UTC' : '') + (b.reason ? '. Reason: ' + b.reason : '.');
+  const banText = b => 'You are banned from Solana Front' + (b.until ? ' until ' + new Date(b.until).toISOString().slice(0, 16).replace('T', ' ') + ' UTC' : '') + (b.reason ? '. Reason: ' + b.reason : '.');
   // refusal text for a join, or '' when the seat is allowed
   function joinRefusal({ ip, acct, isPrivate }) {
     const b = banned('ip', ip) || banned('acct', acct); if (b) return banText(b);
-    if (flag('maintenance')) return notice || 'Moneyfront is down for maintenance. Try again soon.';
+    if (flag('maintenance')) return notice || 'Solana Front is down for maintenance. Try again soon.';
     if (isPrivate ? !flag('privateRooms') : !flag('multiplayer')) return (isPrivate ? 'Private rooms' : 'Public matches') + ' are switched off right now.';
     return '';
   }
@@ -180,7 +180,7 @@ function makeAdmin(ctx) {
     const b = req.body || {}, k = String(b.key || '');
     if (!Object.prototype.hasOwnProperty.call(FLAGS, k)) return res.status(400).json({ error: 'Unknown switch.' });
     flags[k] = !!b.on; Q.setPut.run('flag:' + k, flags[k] ? '1' : '0', Date.now()); log(req.adminIp, 'switch', FLAGS[k].label + ' ' + (flags[k] ? 'on' : 'off'));
-    if (k === 'maintenance' && flags[k]) for (const r of [...rooms.values()]) if (r.phase === 'lobby') { ctx.broadcast(r, 'busy', notice || 'Moneyfront is down for maintenance. Try again soon.'); ctx.destroyRoom(r); }
+    if (k === 'maintenance' && flags[k]) for (const r of [...rooms.values()]) if (r.phase === 'lobby') { ctx.broadcast(r, 'busy', notice || 'Solana Front is down for maintenance. Try again soon.'); ctx.destroyRoom(r); }
     res.json({ ok: true, key: k, on: flags[k] });
   });
   router.post('/notice', (req, res) => { notice = clean(req.body && req.body.text, 200); Q.setPut.run('notice', notice, Date.now()); log(req.adminIp, 'notice', notice || '(cleared)'); res.json({ ok: true, notice }); });
@@ -259,12 +259,12 @@ function makeAdmin(ctx) {
     if (!b) { const h = String(req.headers.authorization || ''); if (h.startsWith('Bearer ')) { const a = accounts.accountFromToken(h.slice(7)); if (a) b = banned('acct', a.id); } }
     if (b) return res.status(403).json({ error: banText(b), r: banText(b) });
     if (req.method === 'POST') {
-      if (flag('maintenance') && !/^\/(clientlog|ev)$/.test(req.path)) return res.status(503).json({ error: notice || 'Moneyfront is down for maintenance.', r: notice || 'Moneyfront is down for maintenance.' });
+      if (flag('maintenance') && !/^\/(clientlog|ev)$/.test(req.path)) return res.status(503).json({ error: notice || 'Solana Front is down for maintenance.', r: notice || 'Solana Front is down for maintenance.' });
       for (const [re, k, text] of PATH_FLAGS) if (re.test(req.path)) { if (!flag(k)) return res.status(403).json({ error: text, r: text }); break; }
     }
     next();
   }
-  const publicFlags = () => ({ ...Object.fromEntries(Object.keys(FLAGS).filter(k => k !== 'botGuard').map(k => [k, flag(k)])), notice: flag('maintenance') ? (notice || 'Moneyfront is down for maintenance. Try again soon.') : notice });
+  const publicFlags = () => ({ ...Object.fromEntries(Object.keys(FLAGS).filter(k => k !== 'botGuard').map(k => [k, flag(k)])), notice: flag('maintenance') ? (notice || 'Solana Front is down for maintenance. Try again soon.') : notice });
 
   return { router, flag, apiGuard, publicFlags, joinRefusal, track, guard, log };
 }

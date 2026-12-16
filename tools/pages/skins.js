@@ -1,4 +1,4 @@
-// ---- Moneyfront cosmetics: catalog + drawing helpers (shared by the Hideout page and the game) ----
+// ---- Solana Front cosmetics: catalog + drawing helpers (shared by the Hideout page and the game) ----
 const SKINS={
  territory:[
   {id:'classic',name:'Classic',price:0,tier:'Standard',desc:'Solid nation colour.'},

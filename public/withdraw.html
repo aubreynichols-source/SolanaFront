@@ -5,12 +5,12 @@
 <meta charset="utf-8">
 
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Moneyfront Withdraw</title>
+<title>Solana Front Withdraw</title>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Chakra+Petch:wght@500;600;700&family=Space+Mono:wght@400;700&display=swap">
 <style>
-/* Moneyfront site system: dark field, lime signal colour, condensed display type. */
+/* Solana Front site system: dark field, lime signal colour, condensed display type. */
 :root{--bg:#0b1724;--bg2:#0e1d2e;--card:#11243a;--card2:#162c46;--bd:#23405e;--fg:#eef1e8;--mut:#93a7bb;--lime:#b9f55c;--ink:#07110d;--gold:#ffd34d;--red:#ff8a7a;--sea:#5fb3e8;--violet:#b49cff;
  --display:'Barlow Condensed',system-ui,sans-serif;--body:'DM Sans',system-ui,sans-serif;--mono:'JetBrains Mono',ui-monospace,Menlo,monospace;color-scheme:dark}
 *{box-sizing:border-box}[hidden]{display:none!important}
@@ -109,12 +109,12 @@ th{font-family:var(--mono);font-size:11.5px;letter-spacing:.1em;text-transform:u
 </style><script src="/ops.js" defer></script></head>
 <body>
 <header class="top"><div class="top-in">
-<a class="logo" href="/"><i>M</i><b>MONEYFRONT</b></a>
+<a class="logo" href="/"><i style="font-size:15px;letter-spacing:0;flex-shrink:0">SF</i><b>SOLANA FRONT</b></a>
 <nav class="nav" aria-label="Main"><a href="/lobby">Lobby</a><a href="/leaderboard">Leaderboard</a><a href="/create">Create</a><a href="/hideout">Hideout</a><a href="/armory">Armory</a><a href="/profile" class=on>Profile</a></nav>
-<a class="bal" href="/profile" title="Your Moneyfront balance">0.00 SOL</a>
+<a class="bal" href="/profile" title="Your Solana Front balance">0.00 SOL</a>
 </div></header>
 <main>
-<div class="head"><div><h1>Cash <em>out</em></h1><p class="lede">Send SOL from your Moneyfront balance back to your own wallet. Pots you've won are withdrawable as soon as a match ends.</p></div></div>
+<div class="head"><div><h1>Cash <em>out</em></h1><p class="lede">Send SOL from your Solana Front balance back to your own wallet. Pots you've won are withdrawable as soon as a match ends.</p></div></div>
 <div class="wd">
 <section class="card" aria-label="Withdraw">
  <div class="step"><p class="lbl" style="display:flex;justify-content:space-between"><label for="amt">1 · Amount</label><span class="mono" style="letter-spacing:0;text-transform:none">Available: <b id="avail">1.900</b> SOL <small class="mut">(sample)</small></span></p>
@@ -127,20 +127,20 @@ th{font-family:var(--mono);font-size:11.5px;letter-spacing:.1em;text-transform:u
  <div class="step"><p class="lbl">3 · Review</p>
   <div class="card" style="background:var(--bg2);padding:4px 16px">
    <div class="row"><span>Withdraw</span><b id="rA">1 SOL</b></div>
-   <div class="row"><span>Moneyfront fee</span><b>0</b></div>
-   <div class="row"><span>Network fee (paid by Moneyfront)</span><b>≈ 0.000005 SOL</b></div>
+   <div class="row"><span>Solana Front fee</span><b>0</b></div>
+   <div class="row"><span>Network fee (paid by Solana Front)</span><b>≈ 0.000005 SOL</b></div>
    <div class="row"><span>To</span><b id="rT">–</b></div>
    <div class="row"><span>You receive</span><b id="rR" style="color:var(--lime)">1 SOL</b></div>
   </div>
   <button class="btn pri go" id="go" type="button" disabled>Withdrawals open at launch</button>
-  <div class="lock">Withdrawals are paid by the Moneyfront server once accounts go live. Nothing can be sent from this page yet.</div></div>
+  <div class="lock">Withdrawals are paid by the Solana Front server once accounts go live. Nothing can be sent from this page yet.</div></div>
 </section>
 <aside class="grid">
  <section class="card"><p class="lbl">How withdrawals work</p><ol class="how"><li><b>Only to a wallet you control.</b> New addresses need a signed message from that wallet.</li><li><b>Locked funds stay put.</b> SOL in a running match unlocks when the match ends.</li><li><b>Usually under a minute.</b> One Solana transfer, visible on the explorer.</li></ol></section>
  <section class="card"><p class="lbl">Recent withdrawals</p><p class="mut" style="margin:0">None yet.</p></section>
 </aside></div>
 </main>
-<footer class="foot"><div class="foot-in"><div><a href="/terms">Terms</a><a href="/terms#fair">Fair play</a><a href="/terms#faq">FAQ</a><a href="/math">Game math</a><a href="/settings">Settings</a></div><div>Moneyfront prototype · devnet only · not yet accepting real funds</div></div></footer>
+<footer class="foot"><div class="foot-in"><div><a href="/terms">Terms</a><a href="/terms#fair">Fair play</a><a href="/terms#faq">FAQ</a><a href="/math">Game math</a><a href="/settings">Settings</a></div><div>Solana Front prototype · devnet only · not yet accepting real funds</div></div></footer>
 
 <script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];

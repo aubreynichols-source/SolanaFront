@@ -5,7 +5,7 @@
 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Moneyfront</title>
+<title>Solana Front</title>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=Chakra+Petch:wght@500;600;700&family=Space+Mono:wght@400;700&family=DM+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Rajdhani:wght@700&display=swap">
 <style>
@@ -19,7 +19,7 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:0}
 /* NAV */
 .nav{position:fixed;top:0;left:0;right:0;z-index:10;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:14px;padding:16px 28px;background:rgba(11,23,36,.75);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--bd)}
 .nav .brand{display:flex;align-items:center;gap:14px;min-width:0}.nav .acts{justify-self:end;display:flex;align-items:center;gap:8px}
-.nav .brand::before{content:'M';width:36px;height:36px;background:var(--gold);color:var(--ink);display:grid;place-items:center;font:900 26px/1 'Barlow Condensed',sans-serif;transform:skewX(-8deg);flex-shrink:0}
+.nav .brand::before{content:'SF';width:36px;height:36px;background:var(--gold);color:var(--ink);display:grid;place-items:center;font:900 23px/1 'Barlow Condensed',sans-serif;transform:skewX(-8deg);flex-shrink:0}
 .nav b{font:700 20px 'Barlow Condensed',sans-serif;letter-spacing:.06em}
 .nav .tag{border:1px solid var(--bd);padding:2px 8px;font-size:10px;letter-spacing:.1em;color:var(--mut)}
 .nav nav{justify-self:center;display:flex;align-items:center;line-height:1}
@@ -184,7 +184,7 @@ body[data-hs="4"] .btn-play,body[data-hs="4"] .btn-sec{border-radius:0;box-shado
 <body data-hs="4">
 
 <div class="nav">
-<div class="brand"><b>MONEYFRONT</b><span class="tag">PROTOTYPE</span></div>
+<div class="brand"><b>SOLANA FRONT</b><span class="tag">PROTOTYPE</span></div>
 <nav aria-label="Sections">
 <a href="#how">How it works</a>
 <a href="#terrain">Terrain</a>
@@ -327,17 +327,17 @@ body[data-hs="4"] .btn-play,body[data-hs="4"] .btn-sec{border-radius:0;box-shado
 <section class="band" style="padding-top:60px;padding-bottom:60px"><div class="in">
 <details class="future">
 <summary>Planned: real bounties, fees and creator rewards</summary>
-<p>Multiplayer matches are live as free test games. Nothing on this site handles real money yet. The plan is a SOL buy-in for each match: 7.5% of it would be taken as fees (2.5% to the people who made the map, 5% to Moneyfront) and the other 92.5% would become the player's bounty, which goes to whoever eliminates them. Only the match winner would be paid: they take the whole pot, including bounties other survivors still hold. None of that is switched on.</p>
+<p>Multiplayer matches are live as free test games. Nothing on this site handles real money yet. The plan is a SOL buy-in for each match: 7.5% of it would be taken as fees (2.5% to the people who made the map, 5% to Solana Front) and the other 92.5% would become the player's bounty, which goes to whoever eliminates them. Only the match winner would be paid: they take the whole pot, including bounties other survivors still hold. None of that is switched on.</p>
 </details>
 </div></section>
 
-<footer><span>Moneyfront · Prototype · Play money only</span><a href="/math">Game math</a><a href="/fair">Provably fair</a><a href="/hideout">Hideout</a><a href="/terms">Terms</a></footer>
+<footer><span>Solana Front · Prototype · Play money only</span><a href="/math">Game math</a><a href="/fair">Provably fair</a><a href="/hideout">Hideout</a><a href="/terms">Terms</a></footer>
 
 <script src="/config.js"></script>
 <script>(function(){var u=window.MF_COMMUNITY||'';if(!/^https:\/\//.test(u))return;document.querySelectorAll('.hero-btns').forEach(function(b){var l=document.createElement('a');l.className='btn-play';l.href=u;l.target='_blank';l.rel='noopener';l.textContent='Join the community';l.style.cssText='background:#5865f2;color:#fff';var sec=b.querySelector('.btn-sec');b.insertBefore(l,sec)})})();</script>
 <script>
 // Steam edition: no SOL, no wallet, no bounty talk.
-if(window.MF_EDITION==='steam'){document.querySelectorAll('.nav .acts .pill,.nav .tag').forEach(e=>e.remove());const f=document.querySelector('.future');if(f)f.closest('section').remove();const l=document.querySelector('.lead');if(l)l.textContent='Claim land, grow your army and outlast every rival. AI nations never attack you: conquer them for the gold that pays for cities, ports and missiles. Win matches to earn Credits and unlock skins for your nation.';const e=document.querySelector('.eyebrow');if(e)e.textContent='Territory · Strategy · Conquest';document.querySelectorAll('footer a[href="/terms"]').forEach(a=>a.remove());const fs=document.querySelector('footer span');if(fs)fs.textContent='Moneyfront';const fn=document.querySelector('.ledger .fine');if(fn)fn.textContent='Gold is match money. It resets every match.'}
+if(window.MF_EDITION==='steam'){document.querySelectorAll('.nav .acts .pill,.nav .tag').forEach(e=>e.remove());const f=document.querySelector('.future');if(f)f.closest('section').remove();const l=document.querySelector('.lead');if(l)l.textContent='Claim land, grow your army and outlast every rival. AI nations never attack you: conquer them for the gold that pays for cities, ports and missiles. Win matches to earn Credits and unlock skins for your nation.';const e=document.querySelector('.eyebrow');if(e)e.textContent='Territory · Strategy · Conquest';document.querySelectorAll('footer a[href="/terms"]').forEach(a=>a.remove());const fs=document.querySelector('footer span');if(fs)fs.textContent='Solana Front';const fn=document.querySelector('.ledger .fine');if(fn)fn.textContent='Gold is match money. It resets every match.'}
 </script>
 <script>
 // Hero background: clean terrain map computed at screen resolution

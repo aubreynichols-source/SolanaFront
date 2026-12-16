@@ -52,7 +52,7 @@ function draw(){
 function seg(id,f){$$(id+' button').forEach(b=>b.addEventListener('click',()=>{$$(id+' button').forEach(x=>x.classList.toggle('on',x===b));f(b.dataset.v);draw()}))}
 seg('#per',v=>{per=v;data=build(v==='season'?1:v==='week'?2:3)});seg('#by',v=>by=v);$('#q').addEventListener('input',draw);draw();
 """
-page('moneyfront-leaderboard.html', 'Moneyfront Leaderboard', 'Leaderboard', lbody, lscript, lcss)
+page('solana-front-leaderboard.html', 'Solana Front Leaderboard', 'Leaderboard', lbody, lscript, lcss)
 
 # ---------------- Match results ----------------
 rcss = r"""
@@ -94,7 +94,7 @@ const T=[['0:00','25 players dropped in on Iron Delta.'],['3:15','All open land 
 $('#tl').innerHTML=T.map(t=>'<li><time>'+t[0]+'</time><span>'+t[1]+'</span></li>').join('');
 $('#share').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(location.href);$('#sm').textContent='Link copied.'}catch(_){$('#sm').textContent='Copy this page’s address from your browser to share it.'}});
 """
-page('moneyfront-results.html', 'Iron Delta Results', '', rbody, rscript, rcss)
+page('solana-front-results.html', 'Iron Delta Results', '', rbody, rscript, rcss)
 
 # ---------------- Terms / fair play / FAQ ----------------
 tcss = r"""
@@ -114,18 +114,18 @@ details p{padding:0 16px 14px;margin:0}
 @media(max-width:860px){.terms{grid-template-columns:minmax(0,1fr)}.toc{position:static;flex-direction:row;flex-wrap:wrap}.toc a{border-left:0;border-bottom:2px solid var(--bd)}}
 """
 tbody = r"""
-<div class="head"><div><h1>Terms, fair play <em>&amp; FAQ</em></h1><p class="lede">Plain-language rules for playing Moneyfront with real SOL.</p></div></div>
-<div class="draft"><b>Draft for legal review.</b> This text sets out how Moneyfront intends to work. It is not legal advice, and it must be reviewed by a lawyer in each country you launch in before any real funds are accepted.</div>
+<div class="head"><div><h1>Terms, fair play <em>&amp; FAQ</em></h1><p class="lede">Plain-language rules for playing Solana Front with real SOL.</p></div></div>
+<div class="draft"><b>Draft for legal review.</b> This text sets out how Solana Front intends to work. It is not legal advice, and it must be reviewed by a lawyer in each country you launch in before any real funds are accepted.</div>
 <div class="terms">
 <nav class="toc" aria-label="On this page"><a href="#terms">Terms of service</a><a href="#eligible">Who can play</a><a href="#money">Buy-ins &amp; payouts</a><a href="#fair">Fair play</a><a href="#responsible">Responsible play</a><a href="#faq">FAQ</a></nav>
 <div class="doc">
 <section id="terms"><h2>Terms of service</h2>
-<p>By creating an account or connecting a wallet you agree to these terms. Moneyfront is a skill-based strategy game. Match outcomes depend on player decisions; the map, spawn points and AI behaviour are generated fairly for every player in a match.</p>
-<ul><li>You are responsible for your wallet, its keys and any transactions you approve.</li><li>Moneyfront never asks for your seed phrase or private key.</li><li>We may suspend accounts that break the fair-play rules below, and withhold winnings gained by breaking them.</li><li>We may change these terms. Changes take effect for matches started after they're posted.</li></ul></section>
+<p>By creating an account or connecting a wallet you agree to these terms. Solana Front is a skill-based strategy game. Match outcomes depend on player decisions; the map, spawn points and AI behaviour are generated fairly for every player in a match.</p>
+<ul><li>You are responsible for your wallet, its keys and any transactions you approve.</li><li>Solana Front never asks for your seed phrase or private key.</li><li>We may suspend accounts that break the fair-play rules below, and withhold winnings gained by breaking them.</li><li>We may change these terms. Changes take effect for matches started after they're posted.</li></ul></section>
 <section id="eligible"><h2>Who can play</h2>
 <ul><li>You must be at least 18, or the age of majority where you live, whichever is higher.</li><li>Paid matches are not available where skill-based games for money are restricted. The list of blocked regions will be published here before launch.</li><li>One account per person. Multiple accounts are not allowed.</li></ul></section>
 <section id="money"><h2>Buy-ins &amp; payouts</h2>
-<ul><li>Each buy-in is split: <b>92.5%</b> becomes your bounty in the match, <b>5%</b> goes to Moneyfront, and <b>2.5%</b> goes to the map creators' pool.</li><li>When a player conquers you, they take your bounty. When you conquer someone, you take theirs. Holding a bounty doesn't pay you by itself.</li><li><b>The match winner takes the whole pot</b>, including bounties that surviving players still hold. Everyone else gets nothing back from that match.</li><li>AI nations carry no money. Only human players have bounties.</li><li>Deposits have no Moneyfront fee. Withdrawals have no Moneyfront fee; Solana network fees are covered by Moneyfront.</li><li>If a match fails to start or the server fails mid-match, every buy-in in that match is refunded in full.</li></ul></section>
+<ul><li>Each buy-in is split: <b>92.5%</b> becomes your bounty in the match, <b>5%</b> goes to Solana Front, and <b>2.5%</b> goes to the map creators' pool.</li><li>When a player conquers you, they take your bounty. When you conquer someone, you take theirs. Holding a bounty doesn't pay you by itself.</li><li><b>The match winner takes the whole pot</b>, including bounties that surviving players still hold. Everyone else gets nothing back from that match.</li><li>AI nations carry no money. Only human players have bounties.</li><li>Deposits have no Solana Front fee. Withdrawals have no Solana Front fee; Solana network fees are covered by Solana Front.</li><li>If a match fails to start or the server fails mid-match, every buy-in in that match is refunded in full.</li></ul></section>
 <section id="fair"><h2>Fair play</h2>
 <p>Not allowed, and grounds for losing winnings and your account:</p>
 <ul><li>Bots, scripts, macros or modified clients.</li><li>Running more than one account, or teaming up with your own second account.</li><li>Agreeing outside the game to throw a match or feed bounties to another player.</li><li>Exploiting bugs instead of reporting them.</li></ul>
@@ -142,5 +142,5 @@ tbody = r"""
 </section>
 </div></div>
 """
-page('moneyfront-terms.html', 'Moneyfront Terms', '', tbody, '', tcss)
+page('solana-front-terms.html', 'Solana Front Terms', '', tbody, '', tcss)
 print('board+results+terms ok')

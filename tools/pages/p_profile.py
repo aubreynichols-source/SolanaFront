@@ -19,10 +19,10 @@ css = r"""
 body = r"""
 <div class="head"><div class="prof"><div class="av" id="av">C</div><div><h1 id="pname">Commander</h1><p class="lede mono" id="paddr" style="margin-top:6px">No wallet connected</p></div></div>
 <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn" href="/settings">Edit profile</a><a class="btn" href="/login" id="connectBtn">Connect wallet</a></div></div>
-<div class="sample">Your real balance and match history will come from the Moneyfront server. The numbers below show the layout.</div>
+<div class="sample">Your real balance and match history will come from the Solana Front server. The numbers below show the layout.</div>
 
 <div class="wallet">
- <section class="card" aria-label="Balance"><p class="lbl">Moneyfront balance</p><div class="balbig">2.415<small>SOL</small></div>
+ <section class="card" aria-label="Balance"><p class="lbl">Solana Front balance</p><div class="balbig">2.415<small>SOL</small></div>
   <p class="mut" style="margin:8px 0 0">1.900 available · 0.515 locked in a running match</p>
   <div class="split"><a class="btn pri" href="/deposit">Deposit</a><a class="btn" href="/withdraw">Withdraw</a><a class="btn" href="/lobby">Find a match</a></div></section>
  <section class="card" aria-label="This season"><p class="lbl">Season 1 · rank</p><div class="balbig" style="color:var(--lime)">#142</div>
@@ -66,7 +66,7 @@ try{const c=localStorage.getItem('mf_color');if(c)$('#av').style.background=c}ca
 if(w){$('#paddr').textContent=w.slice(0,6)+'…'+w.slice(-6);$('#connectBtn').textContent='Change wallet'}
 draw();
 """
-page('moneyfront-profile.html', 'Moneyfront Profile', 'Profile', body, script, css)
+page('solana-front-profile.html', 'Solana Front Profile', 'Profile', body, script, css)
 
 # ---------------- Withdraw ----------------
 wcss = r"""
@@ -84,7 +84,7 @@ ol.how{margin:0;padding-left:18px;color:var(--mut);font-size:14px}ol.how li+li{m
 @media(max-width:820px){.wd{grid-template-columns:minmax(0,1fr)}}
 """
 wbody = r"""
-<div class="head"><div><h1>Cash <em>out</em></h1><p class="lede">Send SOL from your Moneyfront balance back to your own wallet. Pots you've won are withdrawable as soon as a match ends.</p></div></div>
+<div class="head"><div><h1>Cash <em>out</em></h1><p class="lede">Send SOL from your Solana Front balance back to your own wallet. Pots you've won are withdrawable as soon as a match ends.</p></div></div>
 <div class="wd">
 <section class="card" aria-label="Withdraw">
  <div class="step"><p class="lbl" style="display:flex;justify-content:space-between"><label for="amt">1 · Amount</label><span class="mono" style="letter-spacing:0;text-transform:none">Available: <b id="avail">1.900</b> SOL <small class="mut">(sample)</small></span></p>
@@ -97,13 +97,13 @@ wbody = r"""
  <div class="step"><p class="lbl">3 · Review</p>
   <div class="card" style="background:var(--bg2);padding:4px 16px">
    <div class="row"><span>Withdraw</span><b id="rA">1 SOL</b></div>
-   <div class="row"><span>Moneyfront fee</span><b>0</b></div>
-   <div class="row"><span>Network fee (paid by Moneyfront)</span><b>≈ 0.000005 SOL</b></div>
+   <div class="row"><span>Solana Front fee</span><b>0</b></div>
+   <div class="row"><span>Network fee (paid by Solana Front)</span><b>≈ 0.000005 SOL</b></div>
    <div class="row"><span>To</span><b id="rT">–</b></div>
    <div class="row"><span>You receive</span><b id="rR" style="color:var(--lime)">1 SOL</b></div>
   </div>
   <button class="btn pri go" id="go" type="button" disabled>Withdrawals open at launch</button>
-  <div class="lock">Withdrawals are paid by the Moneyfront server once accounts go live. Nothing can be sent from this page yet.</div></div>
+  <div class="lock">Withdrawals are paid by the Solana Front server once accounts go live. Nothing can be sent from this page yet.</div></div>
 </section>
 <aside class="grid">
  <section class="card"><p class="lbl">How withdrawals work</p><ol class="how"><li><b>Only to a wallet you control.</b> New addresses need a signed message from that wallet.</li><li><b>Locked funds stay put.</b> SOL in a running match unlocks when the match ends.</li><li><b>Usually under a minute.</b> One Solana transfer, visible on the explorer.</li></ol></section>
@@ -120,5 +120,5 @@ function up(){const a=parseFloat(String($('#amt').value).replace(',','.')),t=$('
 $$('.chips button').forEach(b=>b.addEventListener('click',()=>{$('#amt').value=+(AV*+b.dataset.f).toFixed(3);up()}));
 $('#amt').addEventListener('input',up);$('#to').addEventListener('input',up);up();
 """
-page('moneyfront-withdraw.html', 'Moneyfront Withdraw', 'Profile', wbody, wscript, wcss)
+page('solana-front-withdraw.html', 'Solana Front Withdraw', 'Profile', wbody, wscript, wcss)
 print('profile+withdraw ok')

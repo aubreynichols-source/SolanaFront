@@ -1,4 +1,4 @@
-// Tries to break or cheat a running Moneyfront server and lists what got through.
+// Tries to break or cheat a running Solana Front server and lists what got through.
 //   node tests/security-check.js http://127.0.0.1:3000      (run it against a test server, never the live one: it creates accounts and rooms)
 const { io } = require('socket.io-client');
 const BASE = process.argv[2] || 'http://127.0.0.1:3100';

@@ -1,5 +1,5 @@
 /**
- * Moneyfront server: serves the site and runs multiplayer matches.
+ * Solana Front server: serves the site and runs multiplayer matches.
  *
  *   npm install && npm start      ->  http://localhost:3000
  *
@@ -159,6 +159,7 @@ function makeRoom(code, isPublic, ip) {
   return room;
 }
 function destroyRoom(room) {
+  if (rooms.get(room.code) !== room) return;       // already gone, and its code may belong to a rematch by now
   clearInterval(room.timer); clearInterval(room.countdown);
   for (const p of room.players) if (byToken.get(p.token) === room) byToken.delete(p.token);
   if (rooms.delete(room.code) && room.ip) { const n = (roomsByIp.get(room.ip) || 1) - 1; if (n > 0) roomsByIp.set(room.ip, n); else roomsByIp.delete(room.ip); }
@@ -266,7 +267,8 @@ function tickRoom(room) {
       // Reveal the secret seed and keep the full record so anyone can replay the match.
       Object.assign(room.rec, { serverSeed: room.serverSeed, ended: Date.now(), ticks: room.simTicks, hash: sim.hash(), leader: over.leader, results: sim.results() });
       try { store.S.matchPut.run(room.rec.id, room.code, room.rec.ended, JSON.stringify(room.rec)); } catch (e) { console.error('saving match record failed', e); }
-      broadcast(room, 'over', { leader: over.leader, results: sim.results(), code: room.code });
+      room.overMsg = { leader: over.leader, results: sim.results(), code: room.code };
+      broadcast(room, 'over', room.overMsg);
       // pay out to every seat that belongs to an account, worked out from the server's own result
       const res = sim.results();
       const seated = new Set(room.players.filter(p => p.acct && res.some(r => r.id === p.pid)).map(p => p.acct));
@@ -310,7 +312,15 @@ io.on('connection', sock => {
     // reconnect to a running match
     // Rejoining is only for the same room. Asking for a different room code (a new private room, or an invite link)
     // leaves the old seat: before this, a tab that had played a public match was put straight back into it.
-    const old = byToken.get(token), want = cleanCode(data.room);
+    let old = byToken.get(token); const want = cleanCode(data.room);
+    if (old && rooms.get(old.code) === old) {
+      const p = old.players.find(q => q.token === token);
+      // A page that was still in the match when its connection dropped sends resume, and gets the final result.
+      if (old.phase === 'over' && data.resume && p && !p.kicked) { p.sock = sock; room = old; me = p; sendFull(old, p); sock.emit('over', old.overMsg); return; }
+      // Anyone else coming back after the end, or after being knocked out, wants a new match: give up the old seat.
+      const out = old.phase === 'play' && !data.resume && !want && p && !p.kicked && old.sim.results().some(r => r.id === p.pid && !r.alive);
+      if (old.phase === 'over' || out) { if (p && p.sock && p.sock !== sock) p.sock.disconnect(true); if (p) p.sock = null; byToken.delete(token); old = null; }
+    }
     if (old && rooms.get(old.code) === old && want && want !== old.code) {
       const p = old.players.find(q => q.token === token);
       if (p) {
@@ -335,6 +345,7 @@ io.on('connection', sock => {
     const code = cleanCode(data.room);
     if (code) {
       room = rooms.get(code);
+      if (room && room.phase === 'over') { destroyRoom(room); room = undefined; }   // a finished room's link opens a rematch
       if (room && room.phase !== 'lobby') { sock.emit('busy', 'That match has already started.'); room = null; return; }
       if (room && room.players.length >= MAX_PLAYERS) { sock.emit('busy', 'That room is full.'); room = null; return; }
       if (!room) { if (rooms.size >= MAX_ROOMS || (roomsByIp.get(ip) || 0) >= MAX_ROOMS_PER_IP) { sock.emit('busy', 'The server is full right now. Try again in a minute.'); return; } room = makeRoom(code, false, ip);
@@ -395,7 +406,7 @@ io.on('connection', sock => {
   });
 });
 
-server.listen(PORT, () => console.log(`Moneyfront on http://localhost:${PORT}`));
+server.listen(PORT, () => console.log(`Solana Front on http://localhost:${PORT}`));
 process.on('uncaughtException', e => { console.error('uncaught', e); report(e, { where: 'uncaught' }); });
 process.on('unhandledRejection', e => { console.error('unhandled', e); report(e, { where: 'unhandled' }); });
 

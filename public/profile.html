@@ -5,12 +5,12 @@
 <meta charset="utf-8">
 
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Moneyfront Profile</title>
+<title>Solana Front Profile</title>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Chakra+Petch:wght@500;600;700&family=Space+Mono:wght@400;700&display=swap">
 <style>
-/* Moneyfront site system: dark field, lime signal colour, condensed display type. */
+/* Solana Front site system: dark field, lime signal colour, condensed display type. */
 :root{--bg:#0b1724;--bg2:#0e1d2e;--card:#11243a;--card2:#162c46;--bd:#23405e;--fg:#eef1e8;--mut:#93a7bb;--lime:#b9f55c;--ink:#07110d;--gold:#ffd34d;--red:#ff8a7a;--sea:#5fb3e8;--violet:#b49cff;
  --display:'Barlow Condensed',system-ui,sans-serif;--body:'DM Sans',system-ui,sans-serif;--mono:'JetBrains Mono',ui-monospace,Menlo,monospace;color-scheme:dark}
 *{box-sizing:border-box}[hidden]{display:none!important}
@@ -110,17 +110,17 @@ th{font-family:var(--mono);font-size:11.5px;letter-spacing:.1em;text-transform:u
 </style><script src="/ops.js" defer></script></head>
 <body>
 <header class="top"><div class="top-in">
-<a class="logo" href="/"><i>M</i><b>MONEYFRONT</b></a>
+<a class="logo" href="/"><i style="font-size:15px;letter-spacing:0;flex-shrink:0">SF</i><b>SOLANA FRONT</b></a>
 <nav class="nav" aria-label="Main"><a href="/lobby">Lobby</a><a href="/leaderboard">Leaderboard</a><a href="/create">Create</a><a href="/hideout">Hideout</a><a href="/armory">Armory</a><a href="/profile" class=on>Profile</a></nav>
-<a class="bal" href="/profile" title="Your Moneyfront balance">0.00 SOL</a>
+<a class="bal" href="/profile" title="Your Solana Front balance">0.00 SOL</a>
 </div></header>
 <main>
 <div class="head"><div class="prof"><div class="av" id="av">C</div><div><h1 id="pname">Commander</h1><p class="lede mono" id="paddr" style="margin-top:6px">No wallet connected</p></div></div>
 <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn" href="/settings">Edit profile</a><a class="btn" href="/login" id="connectBtn">Connect wallet</a></div></div>
-<div class="sample">Your real balance and match history will come from the Moneyfront server. The numbers below show the layout.</div>
+<div class="sample">Your real balance and match history will come from the Solana Front server. The numbers below show the layout.</div>
 
 <div class="wallet">
- <section class="card" aria-label="Balance"><p class="lbl">Moneyfront balance</p><div class="balbig">2.415<small>SOL</small></div>
+ <section class="card" aria-label="Balance"><p class="lbl">Solana Front balance</p><div class="balbig">2.415<small>SOL</small></div>
   <p class="mut" style="margin:8px 0 0">1.900 available · 0.515 locked in a running match</p>
   <div class="split"><a class="btn pri" href="/deposit">Deposit</a><a class="btn" href="/withdraw">Withdraw</a><a class="btn" href="/lobby">Find a match</a></div></section>
  <section class="card" aria-label="This season"><p class="lbl">Season 1 · rank</p><div class="balbig" style="color:var(--lime)">#142</div>
@@ -141,7 +141,7 @@ th{font-family:var(--mono);font-size:11.5px;letter-spacing:.1em;text-transform:u
  <div class="seg" role="group" aria-label="Filter" id="hf"><button class="on" data-v="all">All</button><button data-v="win">Wins</button><button data-v="paid">Paid</button><button data-v="free">Free</button></div></div>
 <div class="tw"><table><thead><tr><th>When</th><th>Map</th><th class="r">Buy-in</th><th class="r">Place</th><th class="r">Land</th><th class="r">Bounties</th><th class="r">Result</th><th></th></tr></thead><tbody id="hist"></tbody></table></div>
 </main>
-<footer class="foot"><div class="foot-in"><div><a href="/terms">Terms</a><a href="/terms#fair">Fair play</a><a href="/terms#faq">FAQ</a><a href="/math">Game math</a><a href="/settings">Settings</a></div><div>Moneyfront prototype · devnet only · not yet accepting real funds</div></div></footer>
+<footer class="foot"><div class="foot-in"><div><a href="/terms">Terms</a><a href="/terms#fair">Fair play</a><a href="/terms#faq">FAQ</a><a href="/math">Game math</a><a href="/settings">Settings</a></div><div>Solana Front prototype · devnet only · not yet accepting real funds</div></div></footer>
 
 <script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
